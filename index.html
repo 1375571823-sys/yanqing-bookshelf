@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="无限书库：言情、玄幻、悬疑、恐怖、惊悚、搞笑等全类型短篇，每天一篇，在线阅读。" />
+<meta name="description" content="无限书库：言情、玄幻、悬疑、恐怖、惊悚、搞笑等全类型短篇，每天十篇，在线阅读。" />
 <link rel="icon" href="data:," />
-<title>无限书库 · 每天一篇</title>
+<title>无限书库 · 每天十篇</title>
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -251,6 +251,58 @@
   .toc-item .t-no{font-family:var(--serif);font-weight:700;letter-spacing:.2em;color:var(--r-accent);flex:none}
   .toc-item .t-peek{font-family:var(--serif);font-size:13.5px;color:var(--r-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+
+  /* ---------- 今日推荐轮播 ---------- */
+  .rec-viewport{overflow:hidden;border-radius:20px}
+  .rec-track{transition:transform .65s cubic-bezier(.32,.72,.24,1);will-change:transform}
+  .rec-slide{display:flex}
+  .rec-slide .featured-card{flex:1;width:100%}
+  .featured .feat-syn{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .featured .feat-setting{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rec-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+  .rec-nav{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.1em;color:var(--ink2);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:38px}
+  .rec-nav:hover{border-color:rgba(31,90,81,.45);color:var(--ink)}
+  .rec-dots{display:flex;gap:7px;align-items:center}
+  .rec-dot{width:26px;height:26px;min-height:26px;display:flex;align-items:center;justify-content:center;padding:0}
+  .rec-dot i{display:block;width:7px;height:7px;border-radius:99px;background:var(--ink3);opacity:.45;transition:all .25s ease}
+  .rec-dot.on i{height:20px;opacity:1;background:var(--seal)}
+  .rec-count{font-family:var(--serif);font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums;min-width:38px;text-align:center}
+
+  /* ---------- 收藏 / 最近看过 ---------- */
+  .fav-btn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;letter-spacing:.1em;color:var(--ink2);
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;background:var(--surface)}
+  .fav-btn svg{flex:none}
+  .fav-btn.on{color:var(--seal);border-color:var(--seal);background:var(--seal-soft);font-weight:600}
+  .fav-btn.on svg path{fill:currentColor}
+  .book{position:relative}
+  .book-main{display:flex;gap:20px;text-align:left;width:100%;align-items:flex-start;padding:0;color:inherit}
+  .book .fav-mini{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;min-height:38px;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink3)}
+  .book .fav-mini.on{color:var(--seal);border-color:var(--seal);background:var(--seal-soft)}
+  .book .fav-mini.on svg path{fill:currentColor}
+  .book-title{padding-right:34px}
+  .my-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  .my-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--card-shadow);padding:20px 20px 10px}
+  .my-panel h3{font-family:var(--serif);font-size:18px;letter-spacing:.12em;margin:0;display:flex;align-items:baseline;gap:10px}
+  .my-panel h3 .n{font-size:12px;color:var(--ink3);letter-spacing:.06em;font-family:var(--sans)}
+  .my-empty{font-size:13.5px;line-height:1.8;color:var(--ink3);padding:16px 0 18px;margin:0}
+  .my-item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 2px;
+    border-top:1px solid var(--line);margin-top:6px;color:inherit}
+  .my-item:first-of-type{margin-top:14px}
+  .my-item .mi-body{min-width:0;flex:1}
+  .my-item .mi-title{font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .my-item .mi-meta{font-size:12px;color:var(--ink3);margin-top:5px;display:flex;flex-wrap:wrap;gap:4px 10px}
+  .mi-pct{color:var(--seal);font-weight:600}
+  .mi-bar{height:3px;border-radius:99px;background:var(--surface2);margin-top:9px;overflow:hidden}
+  .mi-bar i{display:block;height:100%;background:var(--seal);border-radius:99px}
+  .my-note{font-size:12px;color:var(--ink3);margin-top:12px;letter-spacing:.04em}
+  .r-btn.on{color:#b03a31;font-weight:600}
+  .r-btn.on svg path{fill:currentColor}
+  @media (max-width: 860px){ .my-grid{grid-template-columns:1fr} .book-main{gap:16px} }
+
   @media (max-width: 860px){
     .grid{grid-template-columns:1fr}
     .featured-card{grid-template-columns:1fr;gap:30px;padding:32px 24px 30px;justify-items:center;text-align:center}
@@ -275,6 +327,69 @@
     .r-bar-title{display:none}
     .r-bar-inner{justify-content:space-between}
   }
+
+  /* ---------- 手机端：与电脑端同密度的紧凑排版 ---------- */
+  @media (max-width: 640px){
+    .hero-inner{padding-top:26px;padding-bottom:72px}
+    .hero h1{font-size:29px;margin-top:12px}
+    .hero-sub{font-size:13px;line-height:1.7;margin-top:12px}
+    .hero-stats{gap:8px 20px;margin-top:18px}
+    .stat b{font-size:19px}
+    .hero-seal{width:42px;height:42px;font-size:13px;top:26px}
+    .featured{margin-top:-46px}
+    .featured-card{grid-template-columns:108px 1fr;gap:16px;padding:18px 16px;justify-items:stretch;text-align:left;align-items:start;border-radius:16px}
+    .featured .cover-lg{width:108px;height:152px}
+    .featured .cover-lg .cover-title{font-size:15px;right:13px;top:12px}
+    .featured .cover-lg .cover-title.long{font-size:13px}
+    .featured .cover-lg .cover-series{left:16px;top:12px;font-size:7.5px}
+    .featured .cover-lg .cover-date{left:16px;bottom:12px;font-size:9px}
+    .featured .cover-lg .cover-seal{width:27px;height:27px;font-size:15px;right:11px;bottom:11px}
+    .featured .cover-lg .cover-frame{inset:7px 7px 7px 13px}
+    .kicker{justify-content:flex-start;font-size:11px;letter-spacing:.24em}
+    .kicker::before{display:none}
+    .feat-title{font-size:19px;margin-top:8px;line-height:1.35}
+    .featured .feat-setting{display:none}
+    .featured .feat-syn{font-size:13px;line-height:1.7;margin-top:8px;-webkit-line-clamp:3;text-align:left}
+    .featured .meta-row{justify-content:flex-start;font-size:11.5px;gap:5px 10px;margin-top:10px}
+    .featured .tags{display:none}
+    .feat-actions{justify-content:flex-start;gap:8px;margin-top:14px}
+    .btn-read{font-size:13.5px;padding:9px 20px;letter-spacing:.08em}
+    .fav-btn{font-size:12.5px;padding:8px 14px;min-height:38px}
+    .feat-note{display:none}
+    .rec-bar{gap:10px;margin-top:10px}
+    .rec-nav{padding:6px 12px;min-height:34px;font-size:12px}
+    .shelf-head{margin:34px 0 4px}
+    .shelf-head h2{font-size:21px}
+    .my-grid{gap:12px;margin-top:14px}
+    .my-panel{padding:15px 15px 6px}
+    .cat-row{gap:6px;margin:16px 0 2px}
+    .cat{padding:7px 13px;font-size:13px;min-height:36px}
+    .tools{margin:12px 0 18px;gap:10px}
+    /* 书架三列小卡 */
+    .grid{grid-template-columns:repeat(3,1fr);gap:10px}
+    .book{padding:8px;border-radius:12px}
+    .book-main{flex-direction:column;gap:9px}
+    .book .cover-md{width:100%;height:auto;aspect-ratio:5/7}
+    .book .cover-md .cover-title{font-size:13px;right:11px;top:10px}
+    .book .cover-md .cover-title.long{font-size:11.5px}
+    .book .cover-md .cover-series{left:14px;top:10px;font-size:7px}
+    .book .cover-md .cover-date{display:none}
+    .book .cover-md .cover-seal{width:22px;height:22px;font-size:13px;right:9px;bottom:9px}
+    .book-body{padding-top:0;width:100%}
+    .book-date{display:none}
+    .book-title{font-size:13.5px;line-height:1.4;margin:0;padding-right:0;
+      display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+    .book-syn{display:none!important}
+    .book .tags{display:none}
+    .book-meta{font-size:10.5px;gap:3px 7px;margin-top:6px;line-height:1.5}
+    .book-meta .dot{display:none}
+    .book-meta>*:last-child{display:none}
+    .book .fav-mini{top:12px;right:12px;width:30px;height:30px;min-height:30px;
+      background:rgba(255,255,255,.92);color:#54635e;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+    .book .fav-mini.on{color:#b03a31}
+    footer{margin-top:48px}
+  }
+  @media (max-width: 340px){ .grid{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
@@ -285,6 +400,8 @@
 <script>
 /* ============================================================
    故事数据：每日同步时整体替换下面这个 STORIES 数组即可。
+   每日 10 篇、每篇 2 万字左右：5 篇成人（category:"成人"，18+）+ 5 篇其他随机类型。
+   今日推荐自动取最新 5 本（尽量不同分类）上下轮播，无需另填字段。
    每篇：{id,title,date,category:"言情"|"玄幻"|"悬疑"|"恐怖"|"惊悚"|"搞笑"|
           "都市"|"校园"|"成人"|任意新分类（科幻/武侠/历史等）,
           ending:"tragic"|"happy"|"twist"|"open",charCount,
@@ -705,7 +822,25 @@ var WEEK = ["星期日","星期一","星期二","星期三","星期四","星期�
 var CN_NUM = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 
 var state = { filter:"all", category:"all", query:"", bookId:null, fontSize:19,
+  recent:[], favorites:[], progress:{}, recIndex:0, recTimer:null, recPaused:false,
   theme: (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "night" : "paper" };
+/* wuxian-shuku-persist: 最近看过/收藏/进度持久化到 localStorage */
+try{
+  var _saved = JSON.parse(localStorage.getItem("wuxian-shuku-v1") || "null");
+  if(_saved){
+    if(Array.isArray(_saved.recent)) state.recent = _saved.recent;
+    if(Array.isArray(_saved.favorites)) state.favorites = _saved.favorites;
+    if(_saved.progress && typeof _saved.progress === "object") state.progress = _saved.progress;
+  }
+  var _persist = function(){
+    try{ localStorage.setItem("wuxian-shuku-v1", JSON.stringify(
+      {recent: state.recent, favorites: state.favorites, progress: state.progress})); }catch(e){}
+  };
+  setInterval(_persist, 2000);
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) _persist(); });
+  window.addEventListener("pagehide", _persist);
+}catch(e){}
+
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -767,6 +902,69 @@ function metaHTML(b, withDate){
   return parts.join('<span class="dot"></span>');
 }
 
+
+function heartSVG(size){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5.2 5.2 0 1 1 12 6.2a5.2 5.2 0 1 1 7.5 6.4Z"/></svg>';
+}
+function isFav(id){ return state.favorites.indexOf(id) >= 0; }
+function favBtnHTML(b, mini){
+  var on = isFav(b.id);
+  return '<button class="'+(mini?"fav-mini":"fav-btn")+(on?" on":"")+'" data-fav="'+b.id+'" aria-pressed="'+on+'" '
+    + 'aria-label="'+(on?"取消收藏":"收藏")+'《'+esc(b.title)+'》">'+heartSVG(mini?17:16)
+    + (mini ? "" : '<span>'+(on?"已收藏":"收藏")+'</span>') + '</button>';
+}
+function recommended(){
+  /* 今日推荐：最新上架优先，尽量凑齐不同分类，最多五本 */
+  var books = sorted(), picks = [], seenCat = {};
+  books.forEach(function(b){
+    if(picks.length < 5 && !seenCat[categoryOf(b)]){ seenCat[categoryOf(b)] = 1; picks.push(b); }
+  });
+  books.forEach(function(b){
+    if(picks.length < 5 && picks.indexOf(b) < 0) picks.push(b);
+  });
+  return picks;
+}
+function myItemHTML(b, withProgress){
+  var pct = Math.round(state.progress[b.id] || 0);
+  return '<button class="my-item" data-open="'+b.id+'"'+(withProgress?' data-resume="1"':"")+' aria-label="阅读《'+esc(b.title)+'》">'
+    + coverHTML(b,"sm")
+    + '<span class="mi-body"><span class="mi-title" style="display:block">《'+esc(b.title)+'》</span>'
+    + '<span class="mi-meta"><span class="cat-badge">'+esc(categoryOf(b))+'</span>'
+    + (categoryOf(b)==="成人" ? '<span class="adult-badge">18+</span>' : "")
+    + '<span>'+fmtDate(b.date)+'</span><span>'+fmtNum(b.charCount)+' 字</span>'
+    + (withProgress && pct > 0 ? '<span class="mi-pct">'+(pct>=98?"已读完":"读到 "+pct+"%")+'</span>' : "")
+    + '</span>'
+    + (withProgress && pct > 0 ? '<span class="mi-bar" style="display:block"><i style="width:'+Math.min(100,pct)+'%"></i></span>' : "")
+    + '</span></button>';
+}
+function myShelfHTML(){
+  var recent = state.recent.map(byId).filter(Boolean);
+  var favs = state.favorites.map(byId).filter(Boolean);
+  return '<div class="shelf-head"><h2>我的书架</h2><span class="sub">最近看过和收藏的都在这儿 · 保存在本机浏览器</span></div>'
+    + '<div class="my-grid">'
+    + '<section class="my-panel" aria-label="最近看过"><h3>最近看过<span class="n">'+(recent.length?recent.length+" 本":"")+'</span></h3>'
+    + (recent.length ? recent.slice(0,5).map(function(b){ return myItemHTML(b,true); }).join("")
+        : '<p class="my-empty">还没翻开哪一本。点开任意一本，这里会记下你读到哪儿，回来就能接着读。</p>')
+    + '</section>'
+    + '<section class="my-panel" aria-label="我的收藏"><h3>我的收藏<span class="n">'+(favs.length?favs.length+" 本":"")+'</span></h3>'
+    + (favs.length ? favs.map(function(b){ return myItemHTML(b,false); }).join("")
+        : '<p class="my-empty">收藏夹还空着。看中哪本，点它卡片右上角的心，或阅读页顶部的「收藏」。</p>')
+    + '</section></div>';
+}
+function refreshMyShelf(){
+  var el = document.getElementById("my-shelf");
+  if(el) el.innerHTML = myShelfHTML();
+}
+function syncFavButtons(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"), function(el){
+    var on = isFav(byId(el.getAttribute("data-fav")) ? byId(el.getAttribute("data-fav")).id : el.getAttribute("data-fav"));
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+    var label = el.querySelector("span");
+    if(label) label.textContent = on ? "已收藏" : "收藏";
+  });
+}
+
 /* ---------------- shelf ---------------- */
 function renderShelf(){
   var books = sorted();
@@ -778,31 +976,50 @@ function renderShelf(){
   html += '<header class="hero"><div class="wrap hero-inner">'
     + '<div class="hero-seal">无限<br>书库</div>'
     + '<div class="hero-date">'+today.getFullYear()+' 年 '+(today.getMonth()+1)+' 月 '+today.getDate()+' 日 · '+WEEK[today.getDay()]+'</div>'
-    + '<h1>无限书库<br><span class="thin">每天一篇，读完再睡。</span></h1>'
-    + '<p class="hero-sub">言情、玄幻、悬疑、恐怖、惊悚、搞笑……什么类型都有。每天一篇一万字左右的完整短篇，按分类上架，点开任意一本直接读全文。</p>'
+    + '<h1>无限书库<br><span class="thin">每天十篇，读完再睡。</span></h1>'
+    + '<p class="hero-sub">言情、玄幻、悬疑、恐怖、惊悚、搞笑……什么类型都有。每天十篇、每篇两万字左右的完整短篇，按分类上架，点开任意一本直接读全文。</p>'
     + '<div class="hero-stats">'
     +   '<div class="stat"><b>'+books.length+'</b><span>已上架</span></div>'
     +   '<div class="stat"><b>'+fmtNum(totalChars)+'</b><span>总字数</span></div>'
     +   '<div class="stat"><b>'+allCategories().length+'</b><span>分类书架</span></div>'
-    +   '<div class="stat"><b>每日</b><span>新篇更新</span></div>'
+    +   '<div class="stat"><b>10 篇</b><span>每日上新</span></div>'
     + '</div></div>'
     + ridgeSVG({ridge:"rgba(6,20,17,.6)",ridge2:"rgba(233,240,236,.13)"},"ridges")
     + '</header>';
 
-  if(latest){
-    var isToday = latest.date === (today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0"));
-    html += '<section class="wrap featured"><div class="featured-card">'
-      + coverHTML(latest,"lg")
-      + '<div>'
-      +   '<div class="kicker">'+(isToday?"今日新篇":"最新一篇")+'</div>'
-      +   '<h2 class="feat-title">《'+esc(latest.title)+'》</h2>'
-      +   (latest.setting ? '<p class="feat-setting">'+esc(latest.setting)+'</p>' : "")
-      +   '<p class="feat-syn">'+esc(latest.synopsis)+'</p>'
-      +   '<div class="meta-row">'+metaHTML(latest,true)+'</div>'
-      +   tagsHTML(latest)
-      +   '<div class="feat-actions"><button class="btn-read" data-open="'+latest.id+'">开始阅读</button>'
-      +   '<span class="feat-note">共 '+(latest.sections?latest.sections.length:0)+' 节 · 全文完结</span></div>'
-      + '</div></div></section>';
+  var recs = recommended();
+  if(recs.length){
+    var slideHTML = function(b, i, clone){
+      return '<div class="rec-slide"'+(clone?' aria-hidden="true"':"")+'><div class="featured-card">'
+        + coverHTML(b,"lg")
+        + '<div>'
+        +   '<div class="kicker">今日推荐</div>'
+        +   '<h2 class="feat-title">《'+esc(b.title)+'》</h2>'
+        +   (b.setting ? '<p class="feat-setting">'+esc(b.setting)+'</p>' : "")
+        +   '<p class="feat-syn">'+esc(b.synopsis)+'</p>'
+        +   '<div class="meta-row">'+metaHTML(b,true)+'</div>'
+        +   tagsHTML(b)
+        +   '<div class="feat-actions"><button class="btn-read" data-open="'+b.id+'">开始阅读</button>'
+        +   favBtnHTML(b,false)
+        +   '<span class="feat-note">共 '+(b.sections?b.sections.length:0)+' 节 · 全文完结</span></div>'
+        + '</div></div></div>';
+    };
+    html += '<section class="wrap featured" aria-label="今日推荐">'
+      + '<div class="rec-viewport" id="rec-viewport"><div class="rec-track" id="rec-track">'
+      + recs.map(function(b,i){ return slideHTML(b,i,false); }).join("")
+      + (recs.length > 1 ? slideHTML(recs[0],0,true) : "")
+      + '</div></div>'
+      + (recs.length > 1
+          ? '<div class="rec-bar">'
+            + '<button class="rec-nav" id="rec-prev" aria-label="上一本推荐"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 14.5 6.5-6.5 6.5 6.5"/></svg>上一本</button>'
+            + '<div class="rec-dots" id="rec-dots">'+recs.map(function(b,i){
+                return '<button class="rec-dot'+(i===0?" on":"")+'" data-rec="'+i+'" aria-label="第 '+(i+1)+' 本：《'+esc(b.title)+'》"><i></i></button>';
+              }).join("")+'</div>'
+            + '<span class="rec-count" id="rec-count">1 / '+recs.length+'</span>'
+            + '<button class="rec-nav" id="rec-next" aria-label="下一本推荐">下一本<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></svg></button>'
+            + '</div>'
+          : "")
+      + '</section>';
   }
 
   var counts = { all:books.length,
@@ -813,6 +1030,7 @@ function renderShelf(){
   books.forEach(function(b){ var n=categoryOf(b); catCounts[n]=(catCounts[n]||0)+1; });
 
   html += '<main class="wrap">'
+    + '<div id="my-shelf">'+myShelfHTML()+'</div>'
     + '<div class="shelf-head"><h2>分类书架</h2><span class="sub">先选类型，再挑故事 · 新的在前面</span></div>'
     + '<div class="cat-row" role="tablist" aria-label="小说分类">'
     +   '<button class="cat'+(state.category==="all"?" on":"")+'" data-cat="all" role="tab" aria-selected="'+(state.category==="all")+'">全部<span class="n">'+books.length+'</span></button>'
@@ -832,14 +1050,98 @@ function renderShelf(){
     + '<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
     + '<input id="q" type="search" placeholder="搜书名、标签…" value="'+esc(state.query)+'" aria-label="搜索书名或标签"></label>'
     + '</div><div class="grid" id="grid"></div></main>'
-    + '<footer><div class="f-orn">◆ ◆ ◆</div><div class="f-name">无限书库 · 每天一篇</div>'
-    + '<div class="f-sub">每天一篇 · 全类型轮换 · 言情 玄幻 悬疑 恐怖 惊悚 搞笑</div></footer>';
+    + '<footer><div class="f-orn">◆ ◆ ◆</div><div class="f-name">无限书库 · 每天十篇</div>'
+    + '<div class="f-sub">每天十篇 · 全类型上架 · 言情 玄幻 悬疑 恐怖 惊悚 搞笑</div></footer>';
 
   document.getElementById("shelf").innerHTML = html;
   renderGrid();
 
   var q = document.getElementById("q");
   if(q) q.addEventListener("input", function(){ state.query = q.value.trim(); renderGrid(); });
+  setupCarousel();
+}
+
+/* ---------------- 今日推荐：上下循环轮播 ---------------- */
+function stopCarousel(){ if(state.recTimer){ clearInterval(state.recTimer); state.recTimer = null; } }
+function setupCarousel(){
+  stopCarousel();
+  state.recIndex = 0; state.recPaused = false;
+  var viewport = document.getElementById("rec-viewport");
+  var track = document.getElementById("rec-track");
+  if(!viewport || !track) return;
+  var slides = track.children;
+  var n = recommended().length;
+  if(n < 2) return;
+  var slideH = 0, animating = false;
+
+  function measure(){
+    var i, h = 0;
+    for(i=0;i<slides.length;i++) slides[i].style.height = "";
+    for(i=0;i<slides.length;i++) h = Math.max(h, slides[i].offsetHeight);
+    slideH = h;
+    for(i=0;i<slides.length;i++) slides[i].style.height = h + "px";
+    viewport.style.height = h + "px";
+    apply(false);
+  }
+  function setVisibility(){
+    var cur = state.recIndex % n;
+    for(var i=0;i<slides.length;i++){
+      var show = (i === state.recIndex) || (state.recIndex >= n && i === cur);
+      slides[i].style.visibility = show ? "" : "hidden";
+      if(i < n) slides[i].setAttribute("aria-hidden", show ? "false" : "true");
+    }
+  }
+  function apply(animate){
+    if(!animate) setVisibility();
+    track.style.transition = animate ? "" : "none";
+    track.style.transform = "translateY(" + (-state.recIndex * slideH) + "px)";
+    if(!animate){ void track.offsetHeight; track.style.transition = ""; }
+    var cur = state.recIndex % n;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rec]"), function(d,i){
+      d.classList.toggle("on", i === cur); });
+    var c = document.getElementById("rec-count");
+    if(c) c.textContent = (cur+1) + " / " + n;
+  }
+  function go(next){
+    if(animating) return;
+    if(next < 0){ state.recIndex = n; apply(false); next = n - 1; }
+    state.recIndex = next;
+    animating = true;
+    for(var i=0;i<slides.length;i++) slides[i].style.visibility = "";
+    apply(true);
+    setTimeout(function(){
+      if(state.recIndex >= n){ state.recIndex = 0; apply(false); } else setVisibility();
+      animating = false;
+    }, 680);
+  }
+  function restart(){
+    stopCarousel();
+    if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    state.recTimer = setInterval(function(){
+      if(!state.recPaused && state.bookId == null && !document.hidden) go(state.recIndex + 1);
+    }, 6000);
+  }
+  document.getElementById("rec-next").onclick = function(){ go(state.recIndex + 1); restart(); };
+  document.getElementById("rec-prev").onclick = function(){ go(state.recIndex - 1); restart(); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rec]"), function(d){
+    d.onclick = function(){ go(+d.getAttribute("data-rec")); restart(); };
+  });
+  var section = viewport.parentNode;
+  section.addEventListener("mouseenter", function(){ state.recPaused = true; });
+  section.addEventListener("mouseleave", function(){ state.recPaused = false; });
+  section.addEventListener("focusin", function(){ state.recPaused = true; });
+  section.addEventListener("focusout", function(){ state.recPaused = false; });
+  var touchY = null;
+  viewport.addEventListener("touchstart", function(e){ touchY = e.touches[0].clientY; state.recPaused = true; }, {passive:true});
+  viewport.addEventListener("touchend", function(e){
+    state.recPaused = false;
+    if(touchY == null) return;
+    var dy = e.changedTouches[0].clientY - touchY; touchY = null;
+    if(Math.abs(dy) > 56){ go(state.recIndex + (dy < 0 ? 1 : -1)); restart(); }
+  }, {passive:true});
+  state.recMeasure = measure;
+  measure();
+  restart();
 }
 
 function renderGrid(){
@@ -858,17 +1160,19 @@ function renderGrid(){
   if(!books.length){
     var catInfo = allCategories().filter(function(c){return c.name===state.category;})[0];
     var msg = state.query
-      ? ["没找到这一本","换个书名、分类或标签再试试，书架每天都会多一篇。"]
+      ? ["没找到这一本","换个书名、分类或标签再试试，书架每天都会上新。"]
       : state.category!=="all" && state.filter==="all"
         ? [state.category+"这一架还空着", (catInfo && catInfo.hint ? catInfo.hint+"。" : "")+"每日新篇全类型轮换，写到这一类就会上架到这里。"]
         : state.filter==="happy"
-          ? ["圆满的还在路上","这一架先空着——明早的新篇，也许就有人得偿所愿。"]
+          ? ["圆满的还在路上","这一架先空着——明早的新篇里，也许就有人得偿所愿。"]
           : ["这一架还空着","新篇每天早上上架，明天再来看看。"];
     grid.innerHTML = '<div class="empty"><div class="e-title">'+msg[0]+'</div><p>'+msg[1]+'</p></div>';
     return;
   }
   grid.innerHTML = books.map(function(b){
-    return '<button class="book" data-open="'+b.id+'" aria-label="阅读《'+esc(b.title)+'》">'
+    return '<article class="book">'
+      + favBtnHTML(b,true)
+      + '<button class="book-main" data-open="'+b.id+'" aria-label="阅读《'+esc(b.title)+'》">'
       + coverHTML(b,"md")
       + '<span class="book-body">'
       +   '<span class="book-date">'+fmtDateFull(b.date)+'</span>'
@@ -876,7 +1180,7 @@ function renderGrid(){
       +   '<span class="book-syn" style="display:-webkit-box">'+esc(b.synopsis)+'</span>'
       +   '<span class="book-meta" style="display:flex">'+metaHTML(b,false)+'</span>'
       +   tagsHTML(b)
-      + '</span></button>';
+      + '</span></button></article>';
   }).join("");
 }
 
@@ -903,6 +1207,7 @@ function renderReader(b){
     + '<div class="r-bar"><div class="r-bar-inner">'
     +   '<button class="r-btn" id="r-back"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>书架</button>'
     +   '<div class="r-bar-title">《'+esc(b.title)+'》</div>'
+    +   '<button class="r-btn'+(isFav(b.id)?" on":"")+'" data-fav="'+b.id+'" aria-pressed="'+isFav(b.id)+'">'+heartSVG(15)+'<span>'+(isFav(b.id)?"已收藏":"收藏")+'</span></button>'
     +   '<button class="r-btn" id="r-toc">目录</button>'
     +   '<button class="r-btn" id="r-set" aria-label="阅读设置" style="font-family:var(--serif);font-size:16px">Aa</button>'
     +   '<span class="r-pct" id="r-pct">0%</span>'
@@ -919,7 +1224,7 @@ function renderReader(b){
     +   '<article id="r-article" style="font-size:'+state.fontSize+'px">'+body+'</article>'
     +   '<div class="r-end"><div class="e-seal">'+sealChar(b)+'</div>'
     +     '<h3>《'+esc(b.title)+'》· 完</h3>'
-    +     '<p>'+fmtNum(b.charCount)+' 字 · '+endingLabel(b)+'<br>明天早上，书架上会多一篇新的。</p>'
+    +     '<p>'+fmtNum(b.charCount)+' 字 · '+endingLabel(b)+'<br>明天早上，书架上会多十篇新的。</p>'
     +     '<div class="r-end-actions"><button class="btn-solid" id="r-end-back">回书架</button>'
     +     '<button class="btn-ghost" id="r-top">回到开头</button></div>'
     +   '</div>'
@@ -927,7 +1232,7 @@ function renderReader(b){
           + '<span><span class="nb-label">接着读</span><span class="nb-title" style="display:block">《'+esc(next.title)+'》</span>'
           + '<span class="nb-meta" style="display:block">'+esc(categoryOf(next))+' · '+fmtDate(next.date)+' · '+endingLabel(next)+' · '+fmtNum(next.charCount)+' 字</span></span></button>' : "")
     + '</main>'
-    + '<div class="r-foot">无限书库 · 每天一篇</div>'
+    + '<div class="r-foot">无限书库 · 每天十篇</div>'
     + '<div class="scrim" id="scrim"></div>'
     + '<div class="sheet" id="sheet-set" role="dialog" aria-label="阅读设置"><div class="sheet-inner"><div class="grab"></div>'
     +   '<div class="set-label">主题</div><div class="theme-row">'
@@ -1010,10 +1315,11 @@ function updateProgress(){
   var max = h.scrollHeight - h.clientHeight;
   var p = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
   bar.style.width = p + "%";
+  if(state.bookId != null) state.progress[state.bookId] = Math.max(state.progress[state.bookId] || 0, p);
   if(pct) pct.textContent = Math.round(p) + "%";
 }
 window.addEventListener("scroll", function(){ if(state.bookId!=null) updateProgress(); }, {passive:true});
-window.addEventListener("resize", function(){ if(state.bookId!=null) updateProgress(); });
+window.addEventListener("resize", function(){ if(state.bookId!=null) updateProgress(); else if(state.recMeasure) state.recMeasure(); });
 
 /* ---------------- routing: ?book=<id> 直达阅读页 ---------------- */
 function setURL(id){
@@ -1021,16 +1327,22 @@ function setURL(id){
     history.pushState({book:id}, "", id==null ? window.location.pathname : ("?book=" + encodeURIComponent(id)));
   }catch(e){ /* 沙盒/微信里 pushState 不可用时静默跳过，页面内导航不受影响 */ }
 }
-function openBook(id, push){
+function openBook(id, push, resume){
   var b = byId(id);
   if(!b){ goShelf(false); return; }
   state.bookId = b.id;
+  stopCarousel();
+  state.recent = [b.id].concat(state.recent.filter(function(x){ return x !== b.id; })).slice(0,12);
   document.getElementById("shelf").style.display = "none";
   var r = document.getElementById("reader");
   r.classList.add("open");
   renderReader(b);
   document.title = "《"+b.title+"》· 无限书库";
   window.scrollTo(0,0);
+  if(resume && state.progress[b.id] > 1 && state.progress[b.id] < 98){
+    var h = document.documentElement;
+    window.scrollTo(0, (h.scrollHeight - h.clientHeight) * state.progress[b.id] / 100);
+  }
   updateProgress();
   if(push) setURL(b.id);
 }
@@ -1039,13 +1351,25 @@ function goShelf(push){
   var r = document.getElementById("reader");
   r.classList.remove("open"); r.innerHTML = "";
   document.getElementById("shelf").style.display = "";
-  document.title = "无限书库 · 每天一篇";
+  renderShelf();
+  document.title = "无限书库 · 每天十篇";
   window.scrollTo(0,0);
   if(push) setURL(null);
 }
 document.addEventListener("click", function(e){
+  var fav = e.target.closest ? e.target.closest("[data-fav]") : null;
+  if(fav){
+    var fb = byId(fav.getAttribute("data-fav"));
+    if(fb){
+      state.favorites = isFav(fb.id)
+        ? state.favorites.filter(function(x){ return x !== fb.id; })
+        : [fb.id].concat(state.favorites);
+      syncFavButtons(); refreshMyShelf();
+    }
+    return;
+  }
   var open = e.target.closest ? e.target.closest("[data-open]") : null;
-  if(open){ openBook(open.getAttribute("data-open"), true); return; }
+  if(open){ openBook(open.getAttribute("data-open"), true, open.getAttribute("data-resume")==="1"); return; }
   var cat = e.target.closest ? e.target.closest("[data-cat]") : null;
   if(cat){
     state.category = cat.getAttribute("data-cat");
