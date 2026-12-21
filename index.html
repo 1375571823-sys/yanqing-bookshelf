@@ -17,7 +17,7 @@
     color-scheme: light dark;
     --bg:#f5f5f7; --surface:#ffffff; --surface2:#e8e8ed;
     --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
-    --line:rgba(0,0,0,.09); --accent:#0071e3; --accent-hover:#0077ed;
+    --line:rgba(0,0,0,.09); --accent:#b23a2a; --accent-hover:#c24332;
     --red:#d70015; --red-soft:rgba(255,59,48,.10);
     --pill-on:#1d1d1f; --pill-on-ink:#ffffff;
     --cover-shadow:0 10px 28px rgba(0,0,0,.20), 0 2px 6px rgba(0,0,0,.12);
@@ -30,7 +30,7 @@
     :root{
       --bg:#000000; --surface:#1c1c1e; --surface2:#2c2c2e;
       --ink:#f5f5f7; --ink2:#a1a1a6; --ink3:#86868b;
-      --line:rgba(255,255,255,.10); --accent:#2997ff; --accent-hover:#3aa0ff;
+      --line:rgba(255,255,255,.10); --accent:#e07a63; --accent-hover:#d96a54;
       --red:#ff453a; --red-soft:rgba(255,69,58,.16);
       --pill-on:#f5f5f7; --pill-on-ink:#000000;
       --cover-shadow:0 10px 28px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.5);
@@ -44,7 +44,7 @@
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  button:focus-visible,input:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+  button:focus-visible,input:focus-visible{outline:3px solid rgba(178,58,42,.45);outline-offset:2px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
   /* ---------- 页首 ---------- */
@@ -144,7 +144,7 @@
   .search input{border:0;background:none;color:var(--ink);font-size:15px;font-family:inherit;width:100%;min-height:42px}
   .search input:focus{outline:none}
   .search input::placeholder{color:var(--ink3)}
-  .search:focus-within{outline:3px solid rgba(0,113,227,.45);outline-offset:1px}
+  .search:focus-within{outline:3px solid rgba(178,58,42,.45);outline-offset:1px}
 
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
   .book{position:relative;background:var(--surface);border-radius:20px;padding:24px;
@@ -201,7 +201,7 @@
   #reader[data-theme="night"]{--r-bg:#000000;--r-ink:#e8e8e8;--r-ink2:#a1a1a6;--r-ink3:#86868b;--r-line:rgba(255,255,255,.11);--r-bar:rgba(0,0,0,.78);--r-accent:#2997ff;--r-soft:#1c1c1e}
   #reader[data-theme="eye"]{--r-bg:#e9efe3;--r-ink:#2c3325;--r-ink2:#5d6852;--r-ink3:#7e8a70;--r-line:rgba(44,51,37,.13);--r-bar:rgba(233,239,227,.88);--r-accent:#2f6b4f;--r-soft:#dde5d2}
   #reader{background:var(--r-bg);color:var(--r-ink);transition:background .25s ease,color .25s ease}
-  .progress{position:fixed;top:0;left:0;height:3px;background:var(--r-accent,#0071e3);width:0;z-index:60}
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--r-accent,#b23a2a);width:0;z-index:60}
   .r-bar{position:sticky;top:0;z-index:50;background:var(--r-bar);
     backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
     border-bottom:1px solid var(--r-line)}
@@ -362,6 +362,174 @@
     footer{margin-top:60px}
   }
   @media (max-width: 340px){ .grid{grid-template-columns:repeat(2,1fr)} }
+
+  /* ============================================================
+     设计层：书卷气 —— 宋体标题、朱砂印章、代码生成的封面、纸张阅读页
+     ============================================================ */
+  :root{
+    --seal:#b23a2a; --seal-ink:#fdf3e7; --rule:rgba(0,0,0,.20);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    --fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.32' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark){ :root{ --seal:#c8503a; --rule:rgba(255,255,255,.24); } }
+  ::selection{ background:rgba(178,58,42,.24); }
+
+  /* 印章 */
+  .seal{ flex:none; display:grid; grid-template-columns:1fr 1fr; place-items:center;
+    width:54px; height:54px; padding:5px; border-radius:7px; transform:rotate(3deg);
+    background:var(--seal); color:var(--seal-ink); font-family:var(--serif);
+    font-size:16.5px; font-weight:700; line-height:1;
+    box-shadow:inset 0 0 0 1.5px rgba(253,243,231,.55), 0 2px 8px rgba(178,58,42,.28); }
+  .seal-one{ display:flex; align-items:center; justify-content:center; width:42px; height:42px;
+    font-size:21px; border-radius:6px; transform:rotate(-3deg); }
+
+  /* 页首：水印大字 + 竖排 + 印章 */
+  .hero{ position:relative; overflow:hidden; }
+  .hero-inner{ position:relative; }
+  .hero-glyph{ position:absolute; right:-26px; top:-38px; z-index:0; pointer-events:none;
+    font-family:var(--serif); font-weight:700; font-size:360px; line-height:1;
+    color:var(--ink); opacity:.05; user-select:none; }
+  .hero-vert{ position:absolute; right:30px; top:92px; z-index:1; pointer-events:none;
+    writing-mode:vertical-rl; font-family:var(--serif); font-size:14px;
+    letter-spacing:.55em; color:var(--ink3); }
+  .hero-vert::after{ content:""; display:block; width:1px; height:56px;
+    background:var(--rule); margin:16px auto 0; }
+  .hero-inner > *:not(.hero-glyph):not(.hero-vert){ position:relative; z-index:1; }
+  .hero-date::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:2px;
+    background:var(--seal); margin-right:9px; vertical-align:1px; transform:rotate(45deg); }
+  .hero-title-row{ display:flex; align-items:flex-start; gap:20px; }
+  .hero-title-row .seal{ margin-top:16px; }
+  .hero h1{ font-family:var(--serif); letter-spacing:.03em; }
+  .hero-lede{ font-family:var(--serif); font-weight:600; letter-spacing:.04em; }
+  .hero-stats{ border-top:4px double var(--rule); }
+  .stat b{ font-family:var(--serif); font-size:25px; }
+  .stat span{ letter-spacing:.14em; }
+
+  /* 封面：SVG 图案 + 印刷颗粒 + 分类小印 */
+  .cover-art{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .cover::after{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+    background-image:var(--grain); background-size:180px; opacity:.10; mix-blend-mode:overlay; }
+  .cover-cat,.cover-rule,.cover-title,.cover-date,.cover-seal{ z-index:2; }
+  .cover-title{ text-shadow:0 1px 12px rgba(0,0,0,.42); }
+  .cover-cat{ font-family:var(--serif); letter-spacing:.34em; }
+  .cover-seal{ position:absolute; right:11px; bottom:11px; width:21px; height:21px;
+    display:flex; align-items:center; justify-content:center; border-radius:3.5px;
+    background:var(--seal); color:var(--seal-ink); font-family:var(--serif);
+    font-size:12.5px; font-weight:700; line-height:1; transform:rotate(-4deg);
+    box-shadow:inset 0 0 0 1px rgba(253,243,231,.5); }
+  .cover-lg .cover-seal{ width:26px; height:26px; font-size:15px; right:14px; bottom:14px; }
+  .cover-sm .cover-seal{ display:none; }
+  .cover{ transition:transform .25s ease, box-shadow .25s ease; }
+
+  /* 今日推荐：封面色晕 + 朱砂签 */
+  .featured-card{ position:relative; overflow:hidden; border:1px solid var(--line); }
+  .featured-card::before{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px 340px at 17% 52%, var(--wash,transparent) 0%, transparent 68%);
+    opacity:.20; }
+  .featured-card > *{ position:relative; }
+  .kicker{ display:inline-block; background:var(--seal); color:var(--seal-ink);
+    font-family:var(--serif); font-size:13px; font-weight:700; letter-spacing:.3em;
+    padding:5px 10px 5px 14px; border-radius:4px; transform:rotate(-1.2deg);
+    box-shadow:inset 0 0 0 1px rgba(253,243,231,.45); }
+  .feat-title{ font-family:var(--serif); letter-spacing:.015em; }
+  .btn-read,.btn-solid{ background:var(--seal); }
+  .btn-read:hover{ background:var(--accent-hover); }
+  .rec-dot.on i{ background:var(--seal); }
+
+  /* 书架标题与卡片 */
+  .shelf-head h2{ font-family:var(--serif); letter-spacing:.03em; }
+  .shelf-head h2::before{ content:""; display:inline-block; width:5px; height:.92em;
+    background:var(--seal); border-radius:2px; margin-right:13px; vertical-align:-.07em; }
+  .my-panel{ border:1px solid var(--line); }
+  .my-panel h3{ font-family:var(--serif); letter-spacing:.04em; }
+  .book{ border:1px solid var(--line); }
+  .book:hover .cover{ transform:translateY(-3px) rotate(-.7deg); }
+  .book-title{ font-family:var(--serif); font-size:21px; letter-spacing:.015em; }
+  .my-item .mi-title{ font-family:var(--serif); font-size:17.5px; }
+  .tag{ background:transparent; border:1px solid var(--line); }
+  .cat.on{ box-shadow:0 4px 14px rgba(0,0,0,.14); }
+  .empty{ border:1px dashed var(--rule); }
+  .empty .e-title{ font-family:var(--serif); }
+  footer{ border-top:4px double var(--rule); }
+  footer .f-row{ display:flex; align-items:center; gap:16px; }
+  footer .seal{ width:40px; height:40px; font-size:12.5px; padding:4px; border-radius:5px; }
+  footer .f-name{ font-family:var(--serif); font-size:16px; letter-spacing:.1em; }
+
+  /* ---------- 阅读页：一张纸 ---------- */
+  #reader[data-theme="paper"]{ --r-desk:#d8ccb0; --r-bg:#f7f0dd; --r-ink:#2f2a20; --r-ink2:#6b604c;
+    --r-ink3:#95876c; --r-line:rgba(96,78,48,.20); --r-bar:rgba(247,240,221,.88);
+    --r-accent:#b23a2a; --r-soft:#eee2c8; --r-grain-op:.10; --r-shadow:rgba(74,58,28,.30); }
+  #reader[data-theme="night"]{ --r-desk:#0b0a09; --r-bg:#1a1713; --r-ink:#e3dac8; --r-ink2:#a99c84;
+    --r-ink3:#7d7260; --r-line:rgba(227,218,200,.15); --r-bar:rgba(26,23,19,.86);
+    --r-accent:#e07a63; --r-soft:#26211a; --r-grain-op:.07; --r-shadow:rgba(0,0,0,.7); }
+  #reader[data-theme="eye"]{ --r-desk:#c9d2b6; --r-bg:#edf1de; --r-ink:#2c3325; --r-ink2:#5a6650;
+    --r-ink3:#7c8870; --r-line:rgba(60,74,48,.20); --r-bar:rgba(237,241,222,.9);
+    --r-accent:#a8432f; --r-soft:#dde5cb; --r-grain-op:.09; --r-shadow:rgba(58,70,44,.30); }
+  #reader{ background:var(--r-desk); }
+  .r-main{ position:relative; max-width:780px; margin:36px auto 8px; padding:76px 66px 58px;
+    background:var(--r-bg); border-radius:4px;
+    box-shadow:0 1px 2px var(--r-shadow), 0 14px 44px var(--r-shadow), 0 44px 100px var(--r-shadow); }
+  .r-main::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background-image:var(--grain), var(--fiber); background-size:180px, 320px;
+    opacity:var(--r-grain-op); }
+  .r-main::after{ content:""; position:absolute; top:22px; left:32px; right:32px; height:6px;
+    border-top:2.5px solid var(--r-accent); border-bottom:1px solid var(--r-accent); opacity:.5;
+    pointer-events:none; }
+  .r-main > *{ position:relative; z-index:1; }
+  .r-title{ font-family:var(--serif); letter-spacing:.03em; }
+  .r-date{ font-family:var(--serif); letter-spacing:.22em; }
+  .r-setting{ font-family:var(--serif); }
+  #reader .tag{ background:transparent; border:1px solid var(--r-line); }
+  .r-rule::before,.r-rule::after{ background:var(--r-line); }
+  .r-rule span{ font-family:var(--serif); color:var(--r-accent); font-size:14px; letter-spacing:.5em; padding-left:.5em; }
+  .section-head{ display:flex; align-items:center; gap:20px; }
+  .section-head::before,.section-head::after{ content:""; height:1px; flex:1; background:var(--r-line); }
+  .section-no{ font-family:var(--serif); font-size:18px; letter-spacing:.42em; padding-left:.42em;
+    white-space:nowrap; }
+  .section-no::before{ content:""; display:inline-block; width:6px; height:6px; margin-right:14px;
+    background:var(--r-accent); transform:rotate(45deg); vertical-align:3px; }
+  .r-text{ line-height:2.06; }
+  .r-text p:first-of-type:not(.dialogue):not(.endmark){ text-indent:0; }
+  .r-text p:first-of-type:not(.dialogue):not(.endmark)::first-letter{
+    font-size:2.5em; font-weight:700; line-height:1; float:left;
+    padding:8px 12px 0 0; color:var(--r-accent); }
+  .r-text p.endmark{ font-family:var(--serif); color:var(--r-accent); }
+  .r-end{ background:transparent; border:1px solid var(--r-line); border-radius:6px;
+    box-shadow:inset 0 0 0 4px var(--r-bg), inset 0 0 0 5px var(--r-line); }
+  .r-end .seal{ margin:0 auto 20px; background:var(--r-accent); }
+  .r-end h3{ font-family:var(--serif); letter-spacing:.3em; padding-left:.3em; }
+  .next-book{ background:transparent; border:1px solid var(--r-line); border-radius:6px; }
+  .next-book .nb-title{ font-family:var(--serif); }
+  .r-foot{ color:var(--r-ink2); font-family:var(--serif); letter-spacing:.24em; }
+  .r-bar-title{ font-family:var(--serif); }
+  .sheet{ background:var(--r-bg,#f7f0dd); }
+  .sheet h3{ font-family:var(--serif); }
+  .toc-item .t-no{ font-family:var(--serif); letter-spacing:.12em; }
+
+  @media (max-width: 860px){
+    .hero-vert{ display:none; }
+    .hero-glyph{ font-size:260px; right:-40px; }
+    .featured-card::before{ background:radial-gradient(340px 300px at 50% 16%, var(--wash,transparent) 0%, transparent 68%); }
+  }
+  @media (max-width: 820px){
+    .r-main{ margin:0 auto; border-radius:0; box-shadow:none; padding:60px 24px 44px; }
+    .r-main::after{ top:16px; left:20px; right:20px; }
+  }
+  @media (max-width: 640px){
+    .hero-glyph{ font-size:200px; top:-14px; right:-30px; }
+    .hero-title-row{ gap:14px; }
+    .hero-title-row .seal{ width:44px; height:44px; font-size:13.5px; margin-top:8px; }
+    .stat b{ font-size:20px; }
+    .featured-card::before{ background:radial-gradient(240px 220px at 20% 40%, var(--wash,transparent) 0%, transparent 70%); }
+    .kicker{ font-size:11.5px; padding:4px 8px 4px 11px; }
+    .book-title{ font-size:14.5px; }
+    .book .cover-seal{ width:17px; height:17px; font-size:10.5px; right:8px; bottom:8px; }
+    .r-main{ padding:54px 21px 40px; }
+    .r-text p:first-of-type:not(.dialogue):not(.endmark)::first-letter{ padding:6px 10px 0 0; }
+  }
+  @media (max-width: 640px){
+    .featured .cover-lg .cover-seal{ width:19px; height:19px; font-size:11.5px; right:9px; bottom:9px; }
+  }
 
 </style>
 </head>
@@ -3027,14 +3195,6 @@ var STORIES = [
  }
 ];
 
-var COVER_PALETTES = [
-  {a:"#10233e", b:"#1d3a63", accent:"#7fb3e8"},
-  {a:"#1c1c1e", b:"#3a3a3c", accent:"#c7c7cc"},
-  {a:"#3b1f33", b:"#5e3350", accent:"#d8a7c3"},
-  {a:"#5f2c1e", b:"#8a4630", accent:"#f0b79a"},
-  {a:"#123326", b:"#1f4d3a", accent:"#8fd0ae"},
-  {a:"#0e3542", b:"#175263", accent:"#7fc8d8"}
-];
 var CATEGORIES = [
   {name:"言情", hint:"心动、错过与重逢"},
   {name:"玄幻", hint:"山海之外，另有天地"},
@@ -3051,7 +3211,7 @@ var CN_NUM = ["一","二","三","四","五","六","七","八","九","十","十�
 
 var state = { category:"all", query:"", bookId:null, fontSize:19,
   recent:[], favorites:[], progress:{}, recIndex:0, recTimer:null, recPaused:false,
-  theme: (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "night" : "paper" };
+  theme: "paper" };
 /* wuxian-shuku-persist: 最近看过/收藏/进度持久化到 localStorage */
 try{
   var _saved = JSON.parse(localStorage.getItem("wuxian-shuku-v1") || "null");
@@ -3089,16 +3249,385 @@ function allCategories(){
 function readMins(b){ return Math.max(1, Math.round((b.charCount||0)/400)); }
 function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 
+/* ============================================================
+   封面生成器：根据书名关键词 + 分类，用代码画 SVG 封面。
+   同一本书名永远生成同一张（标题哈希做种子），新书上架自动有封面。
+   ============================================================ */
+var CATEGORY_PALETTES = {
+  "言情":[{a:"#3f1f2e",b:"#6e3549",c:"#eab6c2"},{a:"#173336",b:"#28524e",c:"#a9d6c6"},{a:"#342747",b:"#513c68",c:"#cdb5e8"}],
+  "玄幻":[{a:"#0d1f3c",b:"#1b3660",c:"#8fc1ee"},{a:"#0c2a26",b:"#15473f",c:"#7fd8c0"},{a:"#201740",b:"#372664",c:"#b3a0f0"}],
+  "悬疑":[{a:"#161a21",b:"#2a303d",c:"#9fb4cc"},{a:"#11222b",b:"#1c3844",c:"#7fc4d8"},{a:"#211a14",b:"#3a2d20",c:"#d8bc8f"}],
+  "恐怖":[{a:"#0d1114",b:"#1a2129",c:"#8fa3b0"},{a:"#180f14",b:"#2b1a22",c:"#c08a9a"},{a:"#0e1712",b:"#1a2b20",c:"#8fb89a"}],
+  "惊悚":[{a:"#260f13",b:"#421a20",c:"#e88a7a"},{a:"#12162a",b:"#202847",c:"#93a5e8"}],
+  "搞笑":[{a:"#6e4208",b:"#a66c14",c:"#ffe1a0"},{a:"#0c4250",b:"#14657c",c:"#8fd8e8"},{a:"#5f2434",b:"#8c3a4f",c:"#f4b8c4"}],
+  "都市":[{a:"#1d2a38",b:"#304357",c:"#a9c2d8"},{a:"#2c2924",b:"#474136",c:"#d8c9a3"},{a:"#26303a",b:"#3d4c5a",c:"#f0c48a"}],
+  "校园":[{a:"#17405f",b:"#25628f",c:"#a5d4f5"},{a:"#234c31",b:"#356b48",c:"#b3e0c0"},{a:"#4a2c4e",b:"#6a4470",c:"#e0bde8"}],
+  "成人":[{a:"#2c0f1a",b:"#4d1a2e",c:"#e09bb0"},{a:"#190f24",b:"#301d42",c:"#c0a0e0"},{a:"#26130c",b:"#452417",c:"#e0b090"}],
+  "_":[{a:"#14263e",b:"#223c5e",c:"#93b8e0"},{a:"#1c1c1e",b:"#333336",c:"#c7c7cc"},{a:"#123326",b:"#1f4d3a",c:"#8fd0ae"}]
+};
+function hashStr(s){ var h=2166136261; s=String(s);
+  for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function seededRng(seed){ var s=(seed>>>0)||1;
+  return function(){ s=(Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; }; }
+function coverPalette(b){
+  var list = CATEGORY_PALETTES[categoryOf(b)] || CATEGORY_PALETTES["_"];
+  return list[hashStr(b.title) % list.length];
+}
+/* SVG 小零件 */
+function _n(v){ return Math.round(v*10)/10; }
+function _c(x,y,r,f,o){ return '<circle cx="'+_n(x)+'" cy="'+_n(y)+'" r="'+_n(r)+'" fill="'+f+'" fill-opacity="'+o+'"/>'; }
+function _e(x,y,rx,ry,f,o){ return '<ellipse cx="'+_n(x)+'" cy="'+_n(y)+'" rx="'+_n(rx)+'" ry="'+_n(ry)+'" fill="'+f+'" fill-opacity="'+o+'"/>'; }
+function _r(x,y,w,h,rx,f,o){ return '<rect x="'+_n(x)+'" y="'+_n(y)+'" width="'+_n(w)+'" height="'+_n(h)+'" rx="'+rx+'" fill="'+f+'" fill-opacity="'+o+'"/>'; }
+function _p(d,f,o){ return '<path d="'+d+'" fill="'+f+'" fill-opacity="'+o+'"/>'; }
+function _s(d,c,w,o,dash){ return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-opacity="'+o+'" stroke-linecap="round" stroke-linejoin="round"'+(dash?' stroke-dasharray="'+dash+'"':"")+'/>'; }
+function _ring(x,y,r,c,w,o,dash){ return '<circle cx="'+_n(x)+'" cy="'+_n(y)+'" r="'+_n(r)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-opacity="'+o+'"'+(dash?' stroke-dasharray="'+dash+'"':"")+'/>'; }
+function _stars(r,n,y0,y1,c){ var s="";
+  for(var i=0;i<n;i++) s+=_c(10+r()*180, y0+r()*(y1-y0), .7+r()*1.3, c||"#ffffff", _n(.25+r()*.65));
+  return s; }
+function _hills(c1,c2){ return _p("M0 238 Q45 206 92 232 T200 224 V280 H0 Z",c1,.45)
+  + _p("M0 258 Q55 232 112 252 T200 248 V280 H0 Z","#000000",.38); }
+function _birds(x,y,c){ return _s("M"+x+" "+y+" q5 -5 10 0 q5 -5 10 0",c,1.8,.75)
+  + _s("M"+(x+30)+" "+(y+12)+" q4 -4 8 0 q4 -4 8 0",c,1.5,.55); }
+function _moon(x,y,r,c){ return _c(x,y,r+10,c,.14)+_c(x,y,r,"#f2e8d2",.96)
+  + _c(x-r*.3,y-r*.15,r*.16,"#d9cbae",.7)+_c(x+r*.25,y+r*.3,r*.12,"#d9cbae",.6)
+  + _c(x+r*.45,y-r*.4,r*.09,"#d9cbae",.55); }
+
+var COVER_MOTIFS = {
+  steam: function(r,p){ var s=_stars(r,10,120,190,p.c);
+    [82,100,118].forEach(function(x,i){ var d=(i%2?1:-1)*(7+r()*4);
+      s+=_s("M"+x+" 192 C "+(x-d)+" 176, "+(x+d)+" 164, "+(x-d*.4)+" "+(140+r()*8), p.c, 3.2, .85-i*.14); });
+    s+=_e(100,268,52,6,"#000000",.3)
+      +_s("M72 214 q-14 4 -12 16 q2 10 13 10","#000000",4,.4)
+      +_r(70,198,60,66,11,"#000000",.42)+_r(70,198,60,66,11,p.c,.26)
+      +_r(76,188,48,13,6,"#000000",.5)+_r(92,181,16,8,4,p.c,.9)
+      +_r(70,216,60,3.5,0,p.c,.85)+_r(70,246,60,2,0,"#ffffff",.18)
+      +_c(100,232,7,p.c,.9)+_c(100,232,3,"#000000",.35)
+      +_s("M40 268 H160","#ffffff",1.4,.25);
+    return s; },
+  building: function(r,p){ var s=_stars(r,16,118,200)+_moon(168,152,13,p.c), lit=0;
+    function tower(x,y,w,h,cols,rows){ var t=_r(x,y,w,h,2,"#000000",.48);
+      for(var i=0;i<cols;i++) for(var j=0;j<rows;j++){ var on=r()<.34;
+        t+=_r(x+7+i*((w-12)/cols), y+10+j*((h-16)/rows), 6.5, 8.5, 1,
+          on?"#f4c97a":"#ffffff", on?.95:.13); if(on) lit++; }
+      return t; }
+    s+=tower(24,158,58,122,3,7)+tower(92,186,46,94,3,5)+tower(146,206,40,74,2,4)
+      +_s("M53 158 V140","#ffffff",1.6,.5)+_c(53,137,2.6,"#e05545",.95)
+      +_p("M0 280 H200 V280 H0 Z","#000000",.3)+_r(0,276,200,4,0,"#000000",.45);
+    return s; },
+  aperture: function(r,p){ var s="", cx=102, cy=212, i;
+    s+=_c(cx,cy,58,"#000000",.30)+_ring(cx,cy,56,"#ffffff",1.6,.35)
+      +_ring(cx,cy,49,p.c,2.4,.55)+_c(cx,cy,43,"#000000",.5);
+    for(i=0;i<24;i++){ var a=i/24*Math.PI*2, big=i%6===0;
+      s+=_s("M"+_n(cx+Math.cos(a)*(big?50:52.5))+" "+_n(cy+Math.sin(a)*(big?50:52.5))
+        +" L"+_n(cx+Math.cos(a)*55)+" "+_n(cy+Math.sin(a)*55),"#ffffff",1.4,big?.7:.3); }
+    var hex=""; for(i=0;i<6;i++){ var t=i/6*Math.PI*2+.5;
+      hex+=(i?"L":"M")+_n(cx+Math.cos(t)*24)+" "+_n(cy+Math.sin(t)*24)+" "; }
+    s+=_p(hex+"Z",p.c,.20)+_s(hex+"Z",p.c,2.2,.9)
+      +_ring(cx,cy,33,"#ffffff",1.2,.22)
+      +_c(cx-14,cy-16,7,"#ffffff",.75)+_c(cx+16,cy+14,3.4,p.c,.8)
+      +_c(164,150,4.5,"#e05545",1)+_c(164,150,9,"#e05545",.22);
+    return s; },
+  film: function(r,p){ var s='<g transform="rotate(-5 100 210)">', i;
+    s+=_r(64,128,72,168,4,"#0a0a0c",.88)+_s("M64 128 h72 v168 h-72 Z","#ffffff",1.4,.35);
+    for(i=0;i<9;i++){ s+=_r(69,136+i*18,6,9,2,"#ffffff",.55)+_r(125,136+i*18,6,9,2,"#ffffff",.55); }
+    [138,192,246].forEach(function(y,j){
+      s+=_r(80,y,40,44,2,p.c,j===1?.78:.45);
+      if(j===1) s+=_c(100,y+18,7.5,"#0a0a0c",.9)+_p("M84 "+(y+44)+" q3 -15 16 -15 q13 0 16 15 Z","#0a0a0c",.9);
+      else s+=_p("M80 "+(y+44)+" L94 "+(y+22)+" L104 "+(y+34)+" L112 "+(y+26)+" L120 "+(y+44)+" Z","#0a0a0c",.45)
+        +_c(112,y+10,4,"#ffffff",.7);
+    });
+    return s+"</g>"+_e(100,292,60,7,"#000000",.25); },
+  pasture: function(r,p){ var s=_c(100,198,40,p.c,.16)+_c(100,198,27,"#f0c48a",.95)+_birds(34,152,p.c);
+    s+=_p("M0 232 Q50 204 104 228 T200 220 V280 H0 Z",p.c,.26)
+      +_p("M0 252 Q60 230 122 248 T200 244 V280 H0 Z","#000000",.42);
+    var i; for(i=0;i<6;i++){ var x=18+i*33, y=238+Math.sin(i*1.4)*4;
+      s+=_r(x,y,4.5,26,2,"#000000",.65); }
+    s+=_s("M8 246 Q100 236 192 244","#000000",3.4,.6)+_s("M8 257 Q100 247 192 255","#000000",3,.55);
+    for(i=0;i<26;i++){ var gx=8+r()*184, gy=262+r()*14;
+      s+=_s("M"+_n(gx)+" "+_n(gy)+" q2 -7 "+_n(4+r()*4)+" -9",p.c,1.3,.5); }
+    return s; },
+  ring: function(r,p){ var s=_stars(r,8,126,180,p.c);
+    s+=_e(100,272,46,5,"#000000",.3)
+      +_ring(100,206,45,"#000000",13,.6)+_ring(100,206,45,p.c,13,.38)
+      +_ring(100,206,50.5,"#ffffff",1.3,.45,"3 5")+_ring(100,206,39.5,"#ffffff",1.3,.45,"3 5")
+      +_r(88,152,24,15,3,"none",0)+_s("M89 153 h22 v13 h-22 Z",p.c,2.6,.95)
+      +_s("M100 153 v13",p.c,2.2,.9)
+      +_ring(100,262,10,p.c,3.4,.95)+_c(100,262,3,p.c,.9)
+      +_c(66,176,2.2,p.c,.9)+_c(134,176,2.2,p.c,.9)+_c(58,214,2.2,p.c,.7)+_c(142,214,2.2,p.c,.7);
+    return s; },
+  ecg: function(r,p){ var s="", i;
+    s+=_r(30,162,140,92,12,"#000000",.55)+_r(38,170,124,76,8,p.c,.16);
+    for(i=1;i<6;i++) s+=_s("M38 "+(170+i*12.6)+" H162","#ffffff",.8,.08);
+    for(i=1;i<9;i++) s+=_s("M"+(38+i*13.8)+" 170 V246","#ffffff",.8,.08);
+    var d="M42 214 H64 l5 -8 l6 14 l5 -30 l6 38 l5 -14 H104 l5 -7 l6 12 l5 -26 l6 33 l5 -12 H158";
+    s+=_s(d,p.c,7,.22)+_s(d,p.c,2.8,1)
+      +_c(158,214,3.4,"#ffffff",.95)
+      +_c(50,182,3,"#e05545",.95)+_s("M60 182 h22","#ffffff",2.4,.4)
+      +_s("M100 254 v10 M72 268 h56","#000000",4,.5);
+    return s; },
+  sunarc: function(r,p){ var s="", i;
+    [74,60,47].forEach(function(rad,j){
+      s+=_s("M"+(100-rad)+" 240 A"+rad+" "+rad+" 0 0 1 "+(100+rad)+" 240",p.c,2,.55-j*.12); });
+    for(i=0;i<9;i++){ var a=Math.PI+(i/8)*Math.PI;
+      s+=_s("M"+_n(100+Math.cos(a)*40)+" "+_n(240+Math.sin(a)*40)
+        +" L"+_n(100+Math.cos(a)*46)+" "+_n(240+Math.sin(a)*46),"#f0c48a",2.6,.9); }
+    s+=_p("M68 240 A32 32 0 0 1 132 240 Z","#f0c48a",.96)
+      +_p("M80 240 A20 20 0 0 1 120 240 Z","#e88a5a",.85)
+      +_s("M24 240 H176","#ffffff",1.6,.35)
+      +_p("M58 252 H142 L154 274 H46 Z","#000000",.38)
+      +_s("M66 252 L58 274 M100 252 V274 M134 252 L142 274",p.c,1.6,.5);
+    return s; },
+  lantern: function(r,p){ var s=_stars(r,20,116,210)+_moon(40,150,12,p.c);
+    s+=_p("M0 240 L38 196 L72 230 L104 202 L142 234 L172 210 L200 232 V280 H0 Z","#000000",.36)
+      +_p("M0 262 Q60 240 120 258 T200 254 V280 H0 Z","#000000",.45)
+      +_s("M148 118 V158","#ffffff",1.6,.55)
+      +_c(148,192,44,"#f0b95a",.16)+_c(148,192,30,"#f0b95a",.18)
+      +_e(148,192,21,27,"#f2c14e",.97)+_e(148,192,21,27,"#e05545",.22)
+      +_s("M148 165 V219 M136 168 Q128 192 136 216 M160 168 Q168 192 160 216","#a33b22",1.7,.75)
+      +_r(139,158,18,7,2,"#7a2a18",.95)+_r(139,219,18,7,2,"#7a2a18",.95)
+      +_s("M148 226 v10 M142 236 v12 M148 236 v14 M154 236 v12","#e05545",2,.9)
+      +_s("M20 268 q30 -8 58 -2",p.c,1.6,.4);
+    return s; },
+  call: function(r,p){ var s=_stars(r,22,112,230)+_moon(170,146,14,p.c), i;
+    [26,40,54].forEach(function(rad,j){
+      s+=_s("M"+_n(100-rad*.72)+" "+_n(206-rad*.7)+" A"+rad+" "+rad+" 0 0 0 "+_n(100-rad*.72)+" "+_n(206+rad*.7),p.c,2.6,.85-j*.24)
+        +_s("M"+_n(100+rad*.72)+" "+_n(206-rad*.7)+" A"+rad+" "+rad+" 0 0 1 "+_n(100+rad*.72)+" "+_n(206+rad*.7),p.c,2.6,.85-j*.24); });
+    s+=_r(80,164,40,80,9,"#000000",.65)+_r(85,174,30,54,4,p.c,.85)
+      +_c(100,196,10,"#000000",.35)+_c(100,192,4.5,"#ffffff",.9)
+      +_p("M92 206 q2 -7 8 -7 q6 0 8 7 Z","#ffffff",.9)
+      +_c(100,236,3,"#ffffff",.6)+_s("M94 169 h12","#ffffff",2,.5)
+      +_e(100,262,44,5,"#000000",.3);
+    return s; },
+  eggs: function(r,p){ var s="", i;
+    function egg(x,y,hot){ return _e(x,y,13.5,17.5,hot?"#e0705c":"#f3e3c2",.97)
+      +_e(x-4,y-6,4,6.5,"#ffffff",.55); }
+    [58,86,114,142].forEach(function(x,j){ s+=egg(x,196,j===2); });
+    [72,100,128].forEach(function(x){ s+=egg(x,172,false); });
+    s+=_p("M38 206 H162 L152 268 H48 Z","#000000",.5)
+      +_p("M38 206 H162 L159 222 H41 Z",p.c,.35)
+      +_s("M44 236 H156 M47 252 H153","#ffffff",2.4,.22);
+    for(i=0;i<5;i++) s+=_s("M"+(62+i*19)+" 224 L"+(60+i*19)+" 266","#ffffff",2.2,.18);
+    s+=_e(100,274,58,5,"#000000",.28)+_stars(r,7,122,152,p.c);
+    return s; },
+  rain: function(r,p){ var s="", i;
+    for(i=0;i<44;i++){ var x=6+r()*188, y=112+r()*140;
+      s+=_s("M"+_n(x)+" "+_n(y)+" l-5 13",p.c,1.6,_n(.2+r()*.5)); }
+    s+=_p("M38 208 A62 62 0 0 1 162 208 Q146 196 131 208 Q116 196 100 208 Q84 196 69 208 Q54 196 38 208 Z",p.c,.92)
+      +_p("M100 146 A62 62 0 0 1 162 208 Q146 196 131 208 Q116 196 100 208 Z","#000000",.16)
+      +_s("M100 146 V136","#ffffff",2.4,.8)
+      +_s("M100 208 V256 q0 10 10 10 q9 0 9 -8","#ffffff",3,.9)
+      +_e(52,272,20,3.4,p.c,.4)+_e(140,278,26,3.6,p.c,.3)+_e(104,266,12,2.6,p.c,.35);
+    return s; },
+  snow: function(r,p){ var s=_moon(158,150,15,p.c)+_stars(r,34,110,240,"#ffffff");
+    s+=_p("M0 240 Q55 214 110 236 T200 230 V280 H0 Z","#e8eef4",.55)
+      +_p("M0 260 Q65 240 130 256 T200 252 V280 H0 Z","#f2f6fa",.92);
+    [42,72,150].forEach(function(x,j){ var h=[58,42,48][j], y=262;
+      s+=_p("M"+x+" "+(y-h)+" L"+(x+15)+" "+y+" H"+(x-15)+" Z","#12241c",.88)
+        +_p("M"+x+" "+(y-h)+" L"+(x+7)+" "+(y-h+16)+" H"+(x-7)+" Z","#ffffff",.8)
+        +_r(x-2,y,4,8,1,"#3a2a1c",.9); });
+    return s; },
+  blossom: function(r,p){ var s=_s("M-6 268 Q60 226 96 196 Q140 160 206 138","#000000",5,.6)
+      +_s("M66 218 Q84 196 78 172 M128 176 Q150 168 158 148","#000000",3.2,.55);
+    function flower(x,y,sc){ var f="", i;
+      for(i=0;i<5;i++){ var a=i/5*Math.PI*2-.6;
+        f+=_c(x+Math.cos(a)*7*sc, y+Math.sin(a)*7*sc, 6.4*sc, p.c, .92); }
+      return f+_c(x,y,3*sc,"#f4c97a",1); }
+    [[52,238,1.15],[96,198,1.3],[140,168,1.05],[176,148,.9],[78,172,.8],[160,196,.75],[30,206,.7]]
+      .forEach(function(f){ s+=flower(f[0],f[1],f[2]); });
+    for(var i=0;i<12;i++) s+=_e(20+r()*170, 196+r()*76, 4.5, 2.6, p.c, _n(.35+r()*.45));
+    return s; },
+  moon: function(r,p){ var s=_stars(r,26,108,220)+_moon(104,186,38,p.c);
+    s+=_e(58,214,52,10,"#000000",.34)+_e(150,168,44,8,"#000000",.28)
+      +_e(120,232,58,9,"#000000",.3)
+      +_p("M0 262 L30 244 L58 258 L92 240 L128 258 L160 246 L200 260 V280 H0 Z","#000000",.55);
+    [36,96,164].forEach(function(x){ s+=_r(x,262,5,7,1,"#f4c97a",.95); });
+    return s; },
+  mountains: function(r,p){ var s=_c(152,158,24,p.c,.18)+_c(152,158,16,"#f2e8d2",.95)+_birds(28,150,p.c);
+    s+=_p("M0 238 L42 182 L74 220 L108 172 L148 224 L176 196 L200 222 V280 H0 Z",p.c,.30)
+      +_p("M0 262 L36 214 L78 252 L116 206 L158 252 L186 228 L200 244 V280 H0 Z","#000000",.42)
+      +_p("M116 206 L128 220 L120 224 L114 218 L106 224 L104 218 Z","#ffffff",.9)
+      +_p("M36 214 L46 226 L39 229 L34 224 L28 229 L26 224 Z","#ffffff",.8)
+      +_e(66,246,56,6,"#ffffff",.16)+_e(146,262,60,6,"#ffffff",.13);
+    return s; },
+  waves: function(r,p){ var s=_moon(158,150,14,p.c)+_stars(r,14,112,180);
+    [0,1,2,3].forEach(function(j){ var y=216+j*17;
+      s+=_p("M0 "+y+" Q25 "+(y-13)+" 50 "+y+" T100 "+y+" T150 "+y+" T200 "+y+" V280 H0 Z",
+        j%2?"#000000":p.c, j%2?.34:.30); });
+    s+=_p("M72 208 H128 L118 222 H82 Z","#000000",.7)
+      +_s("M100 208 V158","#000000",3,.7)
+      +_p("M104 160 L104 202 L132 202 Z","#f2e8d2",.95)
+      +_p("M96 166 L96 202 L74 202 Z",p.c,.85)
+      +_p("M100 158 L116 162 L100 168 Z","#e05545",.95);
+    return s; },
+  road: function(r,p){ var s=_c(100,196,30,"#f0c48a",.95)+_c(100,196,44,p.c,.15)+_birds(30,150,p.c);
+    s+=_p("M0 216 H200 V280 H0 Z","#000000",.26)
+      +_p("M88 216 H112 L168 280 H32 Z","#000000",.58)
+      +_s("M88 216 L32 280 M112 216 L168 280","#ffffff",2,.5);
+    [0,1,2,3].forEach(function(j){ var y=224+j*j*4.6+j*6;
+      s+=_r(100-(1.4+j*.9), y, 2.8+j*1.8, 4+j*2.6, 1, "#f4c97a", .95); });
+    [30,52,150,172].forEach(function(x,j){ var h=j%2?34:24, y=j%2?252:238;
+      s+=_s("M"+x+" "+y+" V"+(y-h)+" M"+(x-8)+" "+(y-h+5)+" H"+(x+8),"#000000",2.6,.55); });
+    return s; },
+  school: function(r,p){ var s=_c(162,148,17,"#f4c97a",.95)+_c(162,148,27,p.c,.16);
+    s+=_r(36,196,104,58,3,"#000000",.45)+_p("M28 198 L88 168 L148 198 Z","#000000",.6)
+      +_c(88,190,10,"#f2e8d2",.95)+_s("M88 190 V183 M88 190 l6 3","#333333",2,.9)
+      +_r(80,226,16,28,2,p.c,.8);
+    [48,64,104,120].forEach(function(x){ s+=_r(x,214,10,13,1.5,"#f4c97a",.9); });
+    s+=_s("M168 254 V176","#ffffff",2.6,.75)
+      +_p("M168 176 q14 5 26 0 v15 q-12 5 -26 0 Z","#e05545",.95)
+      +_s("M0 268 Q100 254 200 268","#ffffff",2,.35)+_s("M0 278 Q100 264 200 278",p.c,2,.4);
+    return s; },
+  door: function(r,p){ var s=_stars(r,10,112,170,p.c);
+    s+=_r(66,140,68,140,3,"#000000",.6)+_s("M66 140 h68 v140 h-68 Z",p.c,1.6,.4)+_r(74,148,52,132,2,"#000000",.55)
+      +_p("M100 148 H126 V280 H100 Z",p.c,.13)
+      +_r(97.5,148,4,132,0,"#f4c97a",.95)+_r(92,148,15,132,0,"#f4c97a",.16)
+      +_c(88,216,3.6,"#f4c97a",1)
+      +_s("M80 160 h12 v40 h-12 Z M80 226 h12 v40 h-12 Z","#ffffff",1.4,.18)
+      +_e(50,272,58,8,"#ffffff",.13)+_e(156,262,52,7,"#ffffff",.11)+_e(100,282,80,8,"#ffffff",.15);
+    return s; },
+  clock: function(r,p){ var s=_ring(100,208,52,p.c,3,.9)+_ring(100,208,45,"#ffffff",1.2,.25)
+      +_c(100,208,45,"#000000",.28), i;
+    for(i=0;i<12;i++){ var a=i/12*Math.PI*2, big=i%3===0;
+      s+=_s("M"+_n(100+Math.cos(a)*(big?36:39))+" "+_n(208+Math.sin(a)*(big?36:39))
+        +" L"+_n(100+Math.cos(a)*43)+" "+_n(208+Math.sin(a)*43),"#ffffff",big?2.6:1.6,.85); }
+    var hA=r()*Math.PI*2, mA=r()*Math.PI*2;
+    s+=_s("M100 208 L"+_n(100+Math.cos(hA)*24)+" "+_n(208+Math.sin(hA)*24),"#ffffff",4,.95)
+      +_s("M100 208 L"+_n(100+Math.cos(mA)*36)+" "+_n(208+Math.sin(mA)*36),p.c,2.8,1)
+      +_c(100,208,4.5,"#e05545",1)+_e(100,274,42,4.5,"#000000",.28);
+    return s; },
+  pages: function(r,p){ var s=_stars(r,8,120,168,p.c);
+    s+=_p("M100 196 Q72 182 40 188 V258 Q72 252 100 266 Q128 252 160 258 V188 Q128 182 100 196 Z","#f2e8d2",.96)
+      +_s("M100 196 V266","#c9b896",2,.9);
+    [0,1,2,3,4].forEach(function(j){ var y=204+j*11;
+      s+=_s("M50 "+y+" Q72 "+(y-5)+" 92 "+(y+2),"#8a7a5c",2,.65)
+        +_s("M108 "+(y+2)+" Q128 "+(y-5)+" 150 "+y,"#8a7a5c",2,j===4?.25:.65); });
+    s+=_r(132,236,15,15,2.5,"#b23a2a",.95)+_c(139.5,243.5,3.4,"#f2e8d2",.9)
+      +_e(100,276,56,5,"#000000",.3);
+    return s; },
+  silk: function(r,p){ var s="", j;
+    for(j=0;j<5;j++){ var y=178+j*20, ph=r()*30;
+      s+=_p("M-10 "+(y+26)+" Q 40 "+(y-16+ph*.4)+" 92 "+(y+8)+" T 210 "+(y-6)+" V "+(y+22)
+        +" Q 150 "+(y+38)+" 96 "+(y+24)+" T -10 "+(y+44)+" Z", j%2?"#000000":p.c, j%2?.30:.34-j*.03); }
+    s+=_c(156,158,15,p.c,.9)+_c(156,158,15,"#000000",.18)+_ring(156,158,21,p.c,1.6,.5)
+      +_stars(r,10,118,168,p.c);
+    return s; },
+  hearts: function(r,p){
+    function heart(x,y,sc,f,o){ return _p("M"+x+" "+(y+26*sc)
+      +" C "+(x-34*sc)+" "+(y+2*sc)+", "+(x-26*sc)+" "+(y-24*sc)+", "+(x-11*sc)+" "+(y-24*sc)
+      +" C "+(x-4*sc)+" "+(y-24*sc)+", "+x+" "+(y-18*sc)+", "+x+" "+(y-13*sc)
+      +" C "+x+" "+(y-18*sc)+", "+(x+4*sc)+" "+(y-24*sc)+", "+(x+11*sc)+" "+(y-24*sc)
+      +" C "+(x+26*sc)+" "+(y-24*sc)+", "+(x+34*sc)+" "+(y+2*sc)+", "+x+" "+(y+26*sc)+" Z", f, o); }
+    return _stars(r,14,116,190,p.c)
+      + heart(112,204,1.25,"#000000",.30) + heart(92,212,1.25,p.c,.92)
+      + heart(158,160,.42,"#ffffff",.75) + heart(40,252,.34,p.c,.7)
+      + _s("M30 282 Q100 264 178 280","#ffffff",1.6,.3,"2 6"); },
+  confetti: function(r,p){ var s="", i, cols=[p.c,"#f4c97a","#ffffff","#e88a7a"];
+    s+=_e(100,190,34,42,p.c,.95)+_e(88,172,9,15,"#ffffff",.5)
+      +_p("M94 232 h12 l-6 9 Z",p.c,.95)
+      +_s("M100 241 q-10 12 0 20 q10 8 2 18","#ffffff",1.8,.7);
+    for(i=0;i<36;i++){ var x=8+r()*184, y=124+r()*148, c=cols[i%4];
+      s+= r()<.5 ? _c(x,y,2+r()*2.4,c,_n(.5+r()*.5))
+                  : '<rect x="'+_n(x)+'" y="'+_n(y)+'" width="7" height="3.4" rx="1.6" fill="'+c
+                    +'" fill-opacity="'+_n(.5+r()*.5)+'" transform="rotate('+_n(r()*160-80)+" "+_n(x)+" "+_n(y)+')"/>'; }
+    return s; },
+  print: function(r,p){ var s="", j;
+    for(j=0;j<7;j++){ var rad=12+j*8.5;
+      s+=_s("M"+(100-rad)+" 252 V"+(214-rad*.32)+" A"+rad+" "+(rad*1.12)+" 0 0 1 "+(100+rad)+" "+(214-rad*.32)
+        +" V"+(252-(j%3)*7), p.c, 2.6, .92-j*.1); }
+    s+=_c(158,158,17,"none",0)+_ring(156,156,18,"#f4c97a",3.4,.95)
+      +_s("M169 169 L186 188","#f4c97a",5,.95)+_c(150,150,4,"#ffffff",.7);
+    return s; },
+  shards: function(r,p){ var s=_stars(r,8,112,160,p.c), i;
+    for(i=0;i<9;i++){ var x=14+i*21+r()*8, h=44+r()*76;
+      s+=_p("M"+_n(x)+" 280 L"+_n(x+9)+" "+_n(280-h)+" L"+_n(x+19)+" 280 Z",
+        i%3===1?p.c:"#000000", i%3===1?.75:.5); }
+    s+=_c(100,176,26,p.c,.16)+_c(100,176,15,"#f2e8d2",.95)
+      +_s("M100 150 l7 18 l-12 8 l10 14","#e05545",2.6,.95);
+    return s; },
+  flame: function(r,p){ var s=_stars(r,12,112,190,"#f4c97a");
+    function drop(sc,f,o){ return _p("M100 "+(262-104*sc)
+      +" C "+(100+30*sc)+" "+(262-66*sc)+", "+(100+34*sc)+" "+(262-30*sc)+", 100 262"
+      +" C "+(100-34*sc)+" "+(262-30*sc)+", "+(100-28*sc)+" "+(262-58*sc)+", "+(100-8*sc)+" "+(262-78*sc)
+      +" C "+(100-2*sc)+" "+(262-66*sc)+", "+(100+4*sc)+" "+(262-60*sc)+", "+(100+6*sc)+" "+(262-72*sc)
+      +" C "+(100+2*sc)+" "+(262-88*sc)+", 100 "+(262-96*sc)+", 100 "+(262-104*sc)+" Z", f, o); }
+    return s+drop(1.15,"#e05545",.85)+drop(.82,"#f08a3c",.95)+drop(.5,"#f4c97a",1)
+      +_s("M58 272 L142 264 M64 262 L138 274","#000000",6,.6)+_e(100,280,56,6,"#000000",.3); },
+  paw: function(r,p){ var s=_stars(r,10,116,180,p.c);
+    s+=_e(100,232,30,24,p.c,.92);
+    [[58,206,-.4],[82,188,-.12],[112,186,.12],[140,202,.4]].forEach(function(t){
+      s+=_e(t[0],t[1],11,15,p.c,.92); });
+    s+=_e(100,276,50,5,"#000000",.25)+_c(162,252,4,p.c,.6)+_c(38,160,3.4,p.c,.5);
+    return s; }
+};
+/* 书名关键词 → 图案（越靠前越优先）；对不上就按分类兜底 */
+var MOTIF_RULES = [
+  [/底片|胶片|照片|相册|暗房/, "film"],
+  [/拍|相机|镜头|摄影|直播|录像|监控/, "aperture"],
+  [/心率|心电|病房|医院|夜班|医生|护士|急诊|手术/, "ecg"],
+  [/项圈|手铐|锁链|戒指|钥匙|牢笼|笼/, "ring"],
+  [/鸡蛋|蛋|母鸡|小鸡/, "eggs"],
+  [/来电|电话|回拨|号码|短信|未接/, "call"],
+  [/保温|汤|粥|饭|厨|食堂|咖啡|茶馆|奶茶|面馆|酒馆|餐桌|便当|外卖/, "steam"],
+  [/牛|农场|牧场|草原|田野|村|麦/, "pasture"],
+  [/灯|驿站|烛|客栈|酒楼/, "lantern"],
+  [/瑜伽|呼吸|晨练|健身|私教|垫/, "sunarc"],
+  [/电梯|楼梯|六楼|高楼|公寓|小区|天台|阳台|房租|合租/, "building"],
+  [/门|镜|井|墓|坟|鬼|棺|宅|走廊|地下室/, "door"],
+  [/雨|伞|梅雨|暴雨/, "rain"],
+  [/雪|冬天|冬日|冰/, "snow"],
+  [/花|樱|桃|玫瑰|蔷薇|桂|海棠/, "blossom"],
+  [/海|潮|河|湖|岛|船|港|渔/, "waves"],
+  [/山|江湖|剑|仙|龙|云|侠|宗门|修仙|长生/, "mountains"],
+  [/火车|地铁|车站|高速|公路|司机|货车|末班车|旅途|远方/, "road"],
+  [/学校|校园|课桌|操场|毕业|家教|老师|教室|同桌|高考|宿舍/, "school"],
+  [/婚|嫁|老公|老婆|夫妻|相亲|恋爱|心动|暗恋|重逢/, "hearts"],
+  [/书|信|纸|笔|日记|合同|档案|图书馆/, "pages"],
+  [/猫|狗|宠/, "paw"],
+  [/火|焰|燃烧|盛夏|夏日/, "flame"],
+  [/倒计时|钟|时间|天|日|年|岁|周|秒|分钟|小时/, "clock"],
+  [/凌晨|午夜|深夜|夜里|月亮|月光|星/, "moon"],
+  [/仓|箱|店|团长|老板|钱|工资|打工|上班/, "confetti"]
+];
+var CATEGORY_MOTIF = { "言情":"hearts", "玄幻":"mountains", "悬疑":"print", "恐怖":"door",
+  "惊悚":"shards", "搞笑":"confetti", "都市":"building", "校园":"school", "成人":"silk" };
+function coverMotif(b){
+  var t = String(b.title||"");
+  for(var i=0;i<MOTIF_RULES.length;i++) if(MOTIF_RULES[i][0].test(t)) return MOTIF_RULES[i][1];
+  return CATEGORY_MOTIF[categoryOf(b)] || "mountains";
+}
+var _coverSeq = 0;
+function coverArt(b, p){
+  var uid = "cv"+(++_coverSeq);
+  var r = seededRng(hashStr(b.title+"·"+categoryOf(b)));
+  var motif = (COVER_MOTIFS[coverMotif(b)] || COVER_MOTIFS.mountains)(r, p);
+  return '<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<defs><linearGradient id="'+uid+'" x1="0" y1="0" x2=".55" y2="1">'
+    +   '<stop offset="0" stop-color="'+p.b+'"/><stop offset=".62" stop-color="'+p.a+'"/>'
+    +   '<stop offset="1" stop-color="'+p.a+'"/></linearGradient>'
+    + '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="0" y2="1">'
+    +   '<stop offset="0" stop-color="#000000" stop-opacity=".34"/>'
+    +   '<stop offset=".48" stop-color="#000000" stop-opacity="0"/></linearGradient></defs>'
+    + '<rect width="200" height="280" fill="url(#'+uid+')"/>'
+    + _c(100,218,88,p.c,.13) + _c(100,218,62,p.c,.10)
+    + motif
+    + '<rect width="200" height="280" fill="url(#'+uid+'s)"/>'
+    + '<rect x="7.5" y="7.5" width="185" height="265" fill="none" stroke="#ffffff" stroke-opacity=".20" stroke-width="1.1"/>'
+    + '<rect width="9" height="280" fill="#000000" fill-opacity=".30"/>'
+    + '<rect x="9" width="1.6" height="280" fill="#ffffff" fill-opacity=".22"/>'
+    + '<rect x="13" width="10" height="280" fill="#ffffff" fill-opacity=".05"/>'
+    + '</svg>';
+}
 function coverHTML(b, size){
-  var p = COVER_PALETTES[(Math.abs(b.id)-1) % COVER_PALETTES.length] || COVER_PALETTES[0];
+  var p = coverPalette(b);
   var t = parseDate(b.date);
   var longCls = b.title.length > 9 ? " long xlong" : (b.title.length > 7 ? " long" : "");
-  return '<div class="cover cover-'+size+'" role="img" aria-label="《'+esc(b.title)+'》封面" '
-    + 'style="background:linear-gradient(160deg,'+p.b+' 0%,'+p.a+' 100%)">'
+  return '<div class="cover cover-'+size+'" role="img" aria-label="《'+esc(b.title)+'》封面">'
+    + coverArt(b, p)
     + '<div class="cover-cat">'+esc(categoryOf(b))+'</div>'
-    + '<div class="cover-rule" style="background:'+p.accent+'"></div>'
+    + '<div class="cover-rule" style="background:'+p.c+'"></div>'
     + '<div class="cover-title'+longCls+'">'+esc(b.title)+'</div>'
-    + '<div class="cover-date">'+(t.getMonth()+1)+'月'+t.getDate()+'日</div></div>';
+    + '<div class="cover-date">'+(t.getMonth()+1)+'月'+t.getDate()+'日</div>'
+    + '<div class="cover-seal" aria-hidden="true">'+esc(categoryOf(b).charAt(0))+'</div></div>';
 }
 function tagsHTML(b){
   /* 不剧透：结尾/结局类标签一律不展示 */
@@ -3188,8 +3717,11 @@ function renderShelf(){
   var html = "";
 
   html += '<header class="hero"><div class="wrap hero-inner">'
+    + '<div class="hero-glyph" aria-hidden="true">书</div>'
+    + '<div class="hero-vert" aria-hidden="true">每天十篇 · 全类型上架</div>'
     + '<div class="hero-date">'+today.getFullYear()+'年'+(today.getMonth()+1)+'月'+today.getDate()+'日 · '+WEEK[today.getDay()]+'</div>'
-    + '<h1>无限书库</h1>'
+    + '<div class="hero-title-row"><h1>无限书库</h1>'
+    +   '<div class="seal" aria-hidden="true"><span>每</span><span>日</span><span>十</span><span>篇</span></div></div>'
     + '<p class="hero-lede">每天十篇，读完再睡。</p>'
     + '<p class="hero-sub">言情、玄幻、悬疑、恐怖、惊悚、搞笑……什么类型都有。每天十篇完整的短篇小说，按分类上架，点开任意一本直接读全文。</p>'
     + '<div class="hero-stats">'
@@ -3202,7 +3734,7 @@ function renderShelf(){
   var recs = recommended();
   if(recs.length){
     var slideHTML = function(b, i, clone){
-      return '<div class="rec-slide"'+(clone?' aria-hidden="true"':"")+'><div class="featured-card">'
+      return '<div class="rec-slide"'+(clone?' aria-hidden="true"':"")+'><div class="featured-card" style="--wash:'+coverPalette(b).c+'">'
         + coverHTML(b,"lg")
         + '<div>'
         +   '<div class="kicker">今日推荐</div>'
@@ -3254,8 +3786,10 @@ function renderShelf(){
     + '<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
     + '<input id="q" type="search" placeholder="搜书名、标签…" value="'+esc(state.query)+'" aria-label="搜索书名或标签"></label>'
     + '</div><div class="grid" id="grid"></div></main>'
-    + '<footer><div class="wrap"><div class="f-name">无限书库</div>'
-    + '<div class="f-sub">每天十篇 · 言情、玄幻、悬疑、恐怖、惊悚、搞笑，全类型上架</div></div></footer>';
+    + '<footer><div class="wrap f-row">'
+    + '<div class="seal" aria-hidden="true"><span>无</span><span>限</span><span>书</span><span>库</span></div>'
+    + '<div><div class="f-name">无限书库</div>'
+    + '<div class="f-sub">每天十篇 · 言情、玄幻、悬疑、恐怖、惊悚、搞笑，全类型上架</div></div></div></footer>';
 
   document.getElementById("shelf").innerHTML = html;
   renderGrid();
@@ -3424,6 +3958,7 @@ function renderReader(b){
     +   '<div class="r-rule"><span>正文</span></div>'
     +   '<article id="r-article" style="font-size:'+state.fontSize+'px">'+body+'</article>'
     +   '<div class="r-end">'
+    +     '<div class="seal seal-one" aria-hidden="true">完</div>'
     +     '<h3>全文完</h3>'
     +     '<p>《'+esc(b.title)+'》· '+fmtNum(b.charCount)+' 字<br>明天早上，书架上会多十篇新的。</p>'
     +     '<div class="r-end-actions"><button class="btn-solid" id="r-end-back">回书架</button>'
@@ -3437,7 +3972,7 @@ function renderReader(b){
     + '<div class="scrim" id="scrim"></div>'
     + '<div class="sheet" id="sheet-set" role="dialog" aria-label="阅读设置"><div class="sheet-inner"><div class="grab"></div>'
     +   '<div class="set-label">主题</div><div class="theme-row">'
-    +     [["paper","纸白","#ffffff","#1d1d1f"],["night","夜读","#000000","#e8e8e8"],["eye","护眼","#e9efe3","#2c3325"]].map(function(t){
+    +     [["paper","纸张","#f7f0dd","#2f2a20"],["night","夜读","#1a1713","#e3dac8"],["eye","护眼","#edf1de","#2c3325"]].map(function(t){
             return '<button class="theme-opt'+(state.theme===t[0]?" on":"")+'" data-theme-opt="'+t[0]+'">'
               + '<span class="sw" style="background:'+t[2]+';color:'+t[3]+'">字</span><span>'+t[1]+'</span></button>';
           }).join("")
