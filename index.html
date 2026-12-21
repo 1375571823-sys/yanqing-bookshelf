@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="每日言情短篇，每天一篇完整短篇，在线阅读。" />
+<meta name="description" content="无限书库：言情、玄幻、悬疑、恐怖、惊悚、搞笑等全类型短篇，每天一篇，在线阅读。" />
 <link rel="icon" href="data:," />
-<title>言情短篇书架</title>
+<title>无限书库 · 每天一篇</title>
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -124,7 +124,18 @@
   .shelf-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;margin:56px 0 6px}
   .shelf-head h2{font-family:var(--serif);font-size:26px;margin:0;letter-spacing:.1em}
   .shelf-head .sub{font-size:13px;color:var(--ink3);padding-bottom:4px}
-  .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 26px}
+  .cat-row{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+  .cat{padding:9px 17px;border-radius:999px;font-size:14px;letter-spacing:.08em;color:var(--ink2);
+    background:var(--surface);border:1px solid var(--line);min-height:40px;transition:border-color .15s ease,background .15s ease}
+  .cat .n{font-size:11.5px;opacity:.6;margin-left:5px;font-variant-numeric:tabular-nums}
+  .cat:hover{border-color:rgba(31,90,81,.45)}
+  .cat.on{background:var(--teal);border-color:var(--teal);color:#eef5f1;font-weight:600}
+  @media (prefers-color-scheme: dark){ .cat.on{background:#2a6a5f;border-color:#2a6a5f;color:#eaf4f0} }
+  .cat.empty-cat{color:var(--ink3)}
+  .cat-badge{font-weight:700;letter-spacing:.12em;color:var(--teal2)}
+  .adult-badge{font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;background:#b03a31;
+    border-radius:5px;padding:2px 7px;vertical-align:1px}
+  .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 26px}
   .tabs{display:flex;gap:4px;background:var(--surface2);border-radius:999px;padding:4px}
   .tab{padding:8px 18px;border-radius:999px;font-size:14px;color:var(--ink2);letter-spacing:.06em;min-height:38px}
   .tab .n{font-size:12px;opacity:.65;margin-left:4px}
@@ -274,14 +285,18 @@
 <script>
 /* ============================================================
    故事数据：每日同步时整体替换下面这个 STORIES 数组即可。
-   每篇：{id,title,date,ending:"tragic"|"happy",charCount,
+   每篇：{id,title,date,category:"言情"|"玄幻"|"悬疑"|"恐怖"|"惊悚"|"搞笑"|
+          "都市"|"校园"|"成人"|任意新分类（科幻/武侠/历史等）,
+          ending:"tragic"|"happy"|"twist"|"open",charCount,
           setting,synopsis,tags:[],sections:[{title,paragraphs:[]}]}
+   分类不在 CATEGORIES 里的新类型会自动出现在书架分类栏。
    ============================================================ */
 var STORIES = [
  {
   "id": 1,
   "title": "周二的保温桶",
   "date": "2026-12-20",
+  "category": "言情",
   "ending": "tragic",
   "charCount": 10225,
   "setting": "2011年前后的四川泥巴山老国道，高速通车在即，K47道班房守着雨雪里最险的弯道。",
@@ -504,6 +519,7 @@ var STORIES = [
   "id": 2,
   "title": "六楼没有电梯",
   "date": "2026-12-21",
+  "category": "言情",
   "ending": "happy",
   "charCount": 9507,
   "setting": "南京老城南一栋没有电梯的六楼老楼，二十六岁的自由插画师与二十八岁的宠物医院夜班医生合租一间两居室，阳台、厨房和一只赖着不走的流浪猫都要共用。",
@@ -674,10 +690,21 @@ var COVER_PALETTES = [
   {a:"#26331c", b:"#3f5529", ridge:"rgba(16,23,10,.55)", ridge2:"rgba(236,242,226,.18)"},
   {a:"#173a42", b:"#235a63", ridge:"rgba(9,26,31,.55)", ridge2:"rgba(226,240,242,.18)"}
 ];
+var CATEGORIES = [
+  {name:"言情", hint:"有人圆满，有人错过"},
+  {name:"玄幻", hint:"山海之外，另有天地"},
+  {name:"悬疑", hint:"线索都藏在细节里"},
+  {name:"恐怖", hint:"夜里别一个人读"},
+  {name:"惊悚", hint:"心跳跟着情节走"},
+  {name:"搞笑", hint:"笑完再睡也不迟"},
+  {name:"都市", hint:"烟火气里的人和事"},
+  {name:"校园", hint:"课桌、操场和少年时"},
+  {name:"成人", hint:"18+ · 仅限成年读者"}
+];
 var WEEK = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
 var CN_NUM = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 
-var state = { filter:"all", query:"", bookId:null, fontSize:19,
+var state = { filter:"all", category:"all", query:"", bookId:null, fontSize:19,
   theme: (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "night" : "paper" };
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
@@ -688,8 +715,20 @@ function byId(id){ for(var i=0;i<STORIES.length;i++) if(String(STORIES[i].id)===
 function parseDate(d){ var p=String(d).split("-"); return new Date(+p[0], (+p[1]||1)-1, +p[2]||1); }
 function fmtDate(d){ var t=parseDate(d); return t.getFullYear()+"年"+(t.getMonth()+1)+"月"+t.getDate()+"日"; }
 function fmtDateFull(d){ return fmtDate(d)+" · "+WEEK[parseDate(d).getDay()]; }
-function endingLabel(b){ return b.ending==="tragic" ? "悲剧结尾" : "圆满结尾"; }
-function sealChar(b){ return b.ending==="tragic" ? "悲" : "圆"; }
+function categoryOf(b){ return b.category || "其他"; }
+function allCategories(){
+  var list = CATEGORIES.slice(), seen = {};
+  list.forEach(function(c){ seen[c.name]=1; });
+  STORIES.forEach(function(b){ var n=categoryOf(b);
+    if(!seen[n]){ seen[n]=1; list.push({name:n, hint:""}); } });
+  return list;
+}
+function endingLabel(b){
+  return {tragic:"悲剧结尾", happy:"圆满结尾", twist:"反转结尾", open:"开放式结尾"}[b.ending] || "全文完结";
+}
+function sealChar(b){
+  return {tragic:"悲", happy:"圆", twist:"转", open:"续"}[b.ending] || "完";
+}
 function readMins(b){ return Math.max(1, Math.round((b.charCount||0)/400)); }
 function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 
@@ -708,7 +747,7 @@ function coverHTML(b, size){
     + 'style="background:linear-gradient(165deg,'+p.b+' 0%,'+p.a+' 78%)">'
     + ridgeSVG(p,"cover-ridge")
     + '<div class="cover-frame"></div>'
-    + '<div class="cover-series">每日言情短篇</div>'
+    + '<div class="cover-series">无限书库 · '+esc(categoryOf(b))+'</div>'
     + '<div class="cover-title'+longCls+'">'+esc(b.title)+'</div>'
     + '<div class="cover-date">'+(t.getMonth()+1)+'月<br>'+t.getDate()+'日</div>'
     + '<div class="cover-seal">'+sealChar(b)+'</div></div>';
@@ -719,6 +758,8 @@ function tagsHTML(b){
 }
 function metaHTML(b, withDate){
   var parts = [];
+  parts.push('<span class="cat-badge">'+esc(categoryOf(b))+'</span>'
+    + (categoryOf(b)==="成人" ? ' <span class="adult-badge">18+</span>' : ""));
   if(withDate) parts.push('<span>'+fmtDate(b.date)+'</span>');
   parts.push('<span class="ending '+b.ending+'">'+endingLabel(b)+'</span>');
   parts.push('<span>'+fmtNum(b.charCount)+' 字</span>');
@@ -735,13 +776,14 @@ function renderShelf(){
   var html = "";
 
   html += '<header class="hero"><div class="wrap hero-inner">'
-    + '<div class="hero-seal">言情<br>短篇</div>'
+    + '<div class="hero-seal">无限<br>书库</div>'
     + '<div class="hero-date">'+today.getFullYear()+' 年 '+(today.getMonth()+1)+' 月 '+today.getDate()+' 日 · '+WEEK[today.getDay()]+'</div>'
-    + '<h1>每天一篇，<br><span class="thin">读完再睡。</span></h1>'
-    + '<p class="hero-sub">一万字左右的完整言情短篇，有人圆满，有人错过。点开任意一本，直接在线读全文。</p>'
+    + '<h1>无限书库<br><span class="thin">每天一篇，读完再睡。</span></h1>'
+    + '<p class="hero-sub">言情、玄幻、悬疑、恐怖、惊悚、搞笑……什么类型都有。每天一篇一万字左右的完整短篇，按分类上架，点开任意一本直接读全文。</p>'
     + '<div class="hero-stats">'
     +   '<div class="stat"><b>'+books.length+'</b><span>已上架</span></div>'
     +   '<div class="stat"><b>'+fmtNum(totalChars)+'</b><span>总字数</span></div>'
+    +   '<div class="stat"><b>'+allCategories().length+'</b><span>分类书架</span></div>'
     +   '<div class="stat"><b>每日</b><span>新篇更新</span></div>'
     + '</div></div>'
     + ridgeSVG({ridge:"rgba(6,20,17,.6)",ridge2:"rgba(233,240,236,.13)"},"ridges")
@@ -765,20 +807,33 @@ function renderShelf(){
 
   var counts = { all:books.length,
     tragic:books.filter(function(b){return b.ending==="tragic";}).length,
-    happy:books.filter(function(b){return b.ending!=="tragic";}).length };
+    happy:books.filter(function(b){return b.ending==="happy";}).length };
+
+  var catCounts = {};
+  books.forEach(function(b){ var n=categoryOf(b); catCounts[n]=(catCounts[n]||0)+1; });
 
   html += '<main class="wrap">'
-    + '<div class="shelf-head"><h2>书架</h2><span class="sub">按上架日期排列，新的在前面</span></div>'
+    + '<div class="shelf-head"><h2>分类书架</h2><span class="sub">先选类型，再挑故事 · 新的在前面</span></div>'
+    + '<div class="cat-row" role="tablist" aria-label="小说分类">'
+    +   '<button class="cat'+(state.category==="all"?" on":"")+'" data-cat="all" role="tab" aria-selected="'+(state.category==="all")+'">全部<span class="n">'+books.length+'</span></button>'
+    +   allCategories().map(function(c){
+          var n = catCounts[c.name]||0;
+          return '<button class="cat'+(state.category===c.name?" on":"")+(n?"":" empty-cat")+'" data-cat="'+esc(c.name)+'" role="tab" aria-selected="'+(state.category===c.name)+'"'
+            + (c.hint ? ' title="'+esc(c.hint)+'"' : "") + '>'+esc(c.name)
+            + (c.name==="成人" ? ' <span class="adult-badge">18+</span>' : "")
+            + '<span class="n">'+n+'</span></button>';
+        }).join("")
+    + '</div>'
     + '<div class="tools"><div class="tabs" role="tablist">'
-    +   [["all","全部"],["tragic","悲剧"],["happy","圆满"]].map(function(t){
+    +   [["all","全部结尾"],["tragic","悲剧"],["happy","圆满"]].map(function(t){
           return '<button class="tab'+(state.filter===t[0]?" on":"")+'" data-filter="'+t[0]+'" role="tab" aria-selected="'+(state.filter===t[0])+'">'+t[1]+'<span class="n">'+counts[t[0]]+'</span></button>';
         }).join("")
     + '</div>'
     + '<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
     + '<input id="q" type="search" placeholder="搜书名、标签…" value="'+esc(state.query)+'" aria-label="搜索书名或标签"></label>'
     + '</div><div class="grid" id="grid"></div></main>'
-    + '<footer><div class="f-orn">◆ ◆ ◆</div><div class="f-name">每日言情短篇</div>'
-    + '<div class="f-sub">每天一篇 · 一万字 · 有人圆满，有人错过</div></footer>';
+    + '<footer><div class="f-orn">◆ ◆ ◆</div><div class="f-name">无限书库 · 每天一篇</div>'
+    + '<div class="f-sub">每天一篇 · 全类型轮换 · 言情 玄幻 悬疑 恐怖 惊悚 搞笑</div></footer>';
 
   document.getElementById("shelf").innerHTML = html;
   renderGrid();
@@ -789,10 +844,11 @@ function renderShelf(){
 
 function renderGrid(){
   var books = sorted().filter(function(b){
+    if(state.category!=="all" && categoryOf(b)!==state.category) return false;
     if(state.filter==="tragic" && b.ending!=="tragic") return false;
-    if(state.filter==="happy" && b.ending==="tragic") return false;
+    if(state.filter==="happy" && b.ending!=="happy") return false;
     if(state.query){
-      var hay = b.title+" "+(b.synopsis||"")+" "+(b.setting||"")+" "+(b.tags||[]).join(" ");
+      var hay = b.title+" "+categoryOf(b)+" "+(b.synopsis||"")+" "+(b.setting||"")+" "+(b.tags||[]).join(" ");
       if(hay.indexOf(state.query) < 0) return false;
     }
     return true;
@@ -800,11 +856,14 @@ function renderGrid(){
   var grid = document.getElementById("grid");
   if(!grid) return;
   if(!books.length){
+    var catInfo = allCategories().filter(function(c){return c.name===state.category;})[0];
     var msg = state.query
-      ? ["没找到这一本","换个书名或标签再试试，书架每天都会多一篇。"]
-      : state.filter==="happy"
-        ? ["圆满的还在路上","这一架先空着——明早的新篇，也许就有人得偿所愿。"]
-        : ["这一架还空着","新篇每天早上上架，明天再来看看。"];
+      ? ["没找到这一本","换个书名、分类或标签再试试，书架每天都会多一篇。"]
+      : state.category!=="all" && state.filter==="all"
+        ? [state.category+"这一架还空着", (catInfo && catInfo.hint ? catInfo.hint+"。" : "")+"每日新篇全类型轮换，写到这一类就会上架到这里。"]
+        : state.filter==="happy"
+          ? ["圆满的还在路上","这一架先空着——明早的新篇，也许就有人得偿所愿。"]
+          : ["这一架还空着","新篇每天早上上架，明天再来看看。"];
     grid.innerHTML = '<div class="empty"><div class="e-title">'+msg[0]+'</div><p>'+msg[1]+'</p></div>';
     return;
   }
@@ -866,9 +925,9 @@ function renderReader(b){
     +   '</div>'
     +   (next ? '<button class="next-book" data-open="'+next.id+'">'+coverHTML(next,"sm")
           + '<span><span class="nb-label">接着读</span><span class="nb-title" style="display:block">《'+esc(next.title)+'》</span>'
-          + '<span class="nb-meta" style="display:block">'+fmtDate(next.date)+' · '+endingLabel(next)+' · '+fmtNum(next.charCount)+' 字</span></span></button>' : "")
+          + '<span class="nb-meta" style="display:block">'+esc(categoryOf(next))+' · '+fmtDate(next.date)+' · '+endingLabel(next)+' · '+fmtNum(next.charCount)+' 字</span></span></button>' : "")
     + '</main>'
-    + '<div class="r-foot">每日言情短篇 · 每天一篇</div>'
+    + '<div class="r-foot">无限书库 · 每天一篇</div>'
     + '<div class="scrim" id="scrim"></div>'
     + '<div class="sheet" id="sheet-set" role="dialog" aria-label="阅读设置"><div class="sheet-inner"><div class="grab"></div>'
     +   '<div class="set-label">主题</div><div class="theme-row">'
@@ -970,7 +1029,7 @@ function openBook(id, push){
   var r = document.getElementById("reader");
   r.classList.add("open");
   renderReader(b);
-  document.title = "《"+b.title+"》· 每日言情短篇";
+  document.title = "《"+b.title+"》· 无限书库";
   window.scrollTo(0,0);
   updateProgress();
   if(push) setURL(b.id);
@@ -980,13 +1039,23 @@ function goShelf(push){
   var r = document.getElementById("reader");
   r.classList.remove("open"); r.innerHTML = "";
   document.getElementById("shelf").style.display = "";
-  document.title = "言情短篇书架";
+  document.title = "无限书库 · 每天一篇";
   window.scrollTo(0,0);
   if(push) setURL(null);
 }
 document.addEventListener("click", function(e){
   var open = e.target.closest ? e.target.closest("[data-open]") : null;
   if(open){ openBook(open.getAttribute("data-open"), true); return; }
+  var cat = e.target.closest ? e.target.closest("[data-cat]") : null;
+  if(cat){
+    state.category = cat.getAttribute("data-cat");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"), function(x){
+      x.classList.toggle("on", x===cat);
+      x.setAttribute("aria-selected", x===cat ? "true" : "false");
+    });
+    renderGrid();
+    return;
+  }
   var tab = e.target.closest ? e.target.closest("[data-filter]") : null;
   if(tab){
     state.filter = tab.getAttribute("data-filter");
