@@ -532,6 +532,32 @@
     .featured .cover-lg .cover-seal{ width:19px; height:19px; font-size:11.5px; right:9px; bottom:9px; }
   }
 
+
+  /* 登录（用户名/邮箱+密码，邮箱验证码注册/备用） */
+  .auth-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 2px}
+  .auth-btn{padding:9px 22px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;min-height:40px}
+  .auth-btn:hover{background:var(--accent-hover)}
+  .auth-btn.ghost{background:var(--surface2);color:var(--ink)}
+  .auth-email{font-size:14px;color:var(--ink2);word-break:break-all}
+  .auth-mask{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+  .auth-card{background:var(--surface);color:var(--ink);border-radius:20px;padding:28px 24px;width:100%;max-width:380px;box-shadow:var(--card-shadow-hover)}
+  .auth-card h3{margin:0 0 6px;font-size:20px;font-family:var(--serif)}
+  .auth-card .auth-sub{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:0 0 18px}
+  .auth-card label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 6px}
+  .auth-card input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;min-height:48px}
+  .auth-row{display:flex;gap:10px}.auth-row input{flex:1;min-width:0}
+  .auth-send{flex:none;padding:0 16px;border-radius:12px;background:var(--surface2);color:var(--ink);font-size:14px;font-weight:600;min-height:48px}
+  .auth-send:disabled{opacity:.55}
+  .auth-login{width:100%;margin-top:20px;padding:13px;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;min-height:50px}
+  .auth-login:disabled{opacity:.55}
+  .auth-msg{font-size:13.5px;line-height:1.6;margin:12px 0 0;min-height:1.6em;color:var(--ink2)}
+  .auth-msg.err{color:var(--red)}
+  .auth-close{width:100%;margin-top:8px;padding:10px;color:var(--ink2);font-size:14px;min-height:44px}
+  .auth-tabs{display:flex;gap:8px;margin:0 0 4px}
+  .auth-tab{flex:1;padding:10px 0;border-radius:999px;background:var(--surface2);color:var(--ink2);font-size:14px;font-weight:600;min-height:42px}
+  .auth-tab.on{background:var(--pill-on);color:var(--pill-on-ink)}
+  .auth-link{display:block;width:100%;margin-top:10px;padding:8px;color:var(--accent);font-size:14px;font-weight:600;min-height:40px}
+  .auth-card{max-height:calc(100vh - 40px);overflow-y:auto}
 </style>
 </head>
 <body>
@@ -625,6 +651,7 @@ try{
   var _persist = function(){
     try{ localStorage.setItem("wuxian-shuku-v1", JSON.stringify(
       {recent: state.recent, favorites: state.favorites, progress: state.progress})); }catch(e){}
+    try{ if(window._authOnPersist) window._authOnPersist(); }catch(e){}
   };
   setInterval(_persist, 2000);
   document.addEventListener("visibilitychange", function(){ if(document.hidden) _persist(); });
@@ -1085,7 +1112,8 @@ function myItemHTML(b, withProgress){
 function myShelfHTML(){
   var recent = state.recent.map(byId).filter(Boolean);
   var favs = state.favorites.map(byId).filter(Boolean);
-  return '<div class="shelf-head"><h2>我的书架</h2><span class="sub">最近看过和收藏的都在这儿 · 保存在本机浏览器</span></div>'
+  return '<div class="shelf-head"><h2>我的书架</h2><span class="sub">最近看过和收藏的都在这儿 · '+(authUserEmail()?'已存入账号，换设备也能同步':'登录后存入账号，换设备也能同步')+'</span></div>'
+    + authBarHTML()
     + '<div class="my-grid">'
     + '<section class="my-panel" aria-label="最近看过"><h3>最近看过<span class="n">'+(recent.length?recent.length+" 本":"")+'</span></h3>'
     + (recent.length ? recent.slice(0,5).map(function(b){ return myItemHTML(b,true); }).join("")
@@ -1519,6 +1547,14 @@ function goShelf(push){
   if(push) setURL(null);
 }
 document.addEventListener("click", function(e){
+  var authBtn = e.target.closest ? e.target.closest("[data-auth]") : null;
+  if(authBtn){
+    var act=authBtn.getAttribute("data-auth");
+    if(act==="login") openAuthModal("password");
+    else if(act==="setpw") openAuthModal("setpw");
+    else logoutAccount();
+    return;
+  }
   var fav = e.target.closest ? e.target.closest("[data-fav]") : null;
   if(fav){
     var fb = byId(fav.getAttribute("data-fav"));
@@ -1549,10 +1585,232 @@ window.addEventListener("popstate", function(){
   if(id && byId(id)) openBook(id,false); else goShelf(false);
 });
 
+
+/* ---------------- 登录：用户名/邮箱+密码，验证码注册/备用 + 账号同步 ---------------- */
+var API_BASE = "https://api-book.whiimy.dpdns.org";
+function authToken(){ try{ return localStorage.getItem("wuxian-token")||""; }catch(e){ return ""; } }
+function authUserEmail(){ try{ return localStorage.getItem("wuxian-email")||""; }catch(e){ return ""; } }
+function authUserName(){ try{ return localStorage.getItem("wuxian-username")||""; }catch(e){ return ""; } }
+function authBarHTML(){
+  var name = authUserName(), email = authUserEmail();
+  if(authToken() && (name || email)){
+    return '<div class="auth-bar"><span class="auth-email">已登录：'+esc(name||email)+'</span>'
+      + '<button class="auth-btn ghost" data-auth="setpw">设置密码</button>'
+      + '<button class="auth-btn ghost" data-auth="logout">退出登录</button></div>';
+  }
+  return '<div class="auth-bar"><button class="auth-btn" data-auth="login">登录 / 注册</button>'
+    + '<span class="auth-email">用户名或邮箱+密码登录，最近看过和收藏存账号</span></div>';
+}
+function mergeAccountData(a, b){
+  a=a||{}; b=b||{};
+  var recent=(a.recent||[]).slice();
+  (b.recent||[]).forEach(function(id){ if(recent.indexOf(id)<0) recent.push(id); });
+  var favorites=(a.favorites||[]).slice();
+  (b.favorites||[]).forEach(function(id){ if(favorites.indexOf(id)<0) favorites.push(id); });
+  var progress={};
+  [b.progress||{}, a.progress||{}].forEach(function(src){
+    Object.keys(src).forEach(function(k){ progress[k]=Math.max(progress[k]||0, src[k]||0); });
+  });
+  return {recent:recent.slice(0,12), favorites:favorites, progress:progress};
+}
+function applyMergedData(d){
+  state.recent=d.recent; state.favorites=d.favorites; state.progress=d.progress;
+  try{ localStorage.setItem("wuxian-shuku-v1", JSON.stringify(d)); }catch(e){}
+  _lastSyncSnapshot = JSON.stringify(d);
+}
+var _syncTimer=null, _lastSyncSnapshot="";
+function syncToAccount(immediate){
+  if(!authToken()) return;
+  clearTimeout(_syncTimer);
+  var run=function(){
+    var payload={recent:state.recent, favorites:state.favorites, progress:state.progress};
+    _lastSyncSnapshot=JSON.stringify(payload);
+    fetch(API_BASE+"/api/data",{method:"PUT",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+authToken()},
+      body:JSON.stringify(payload)}).then(function(r){
+        if(r.status===401) clearAuth();
+      }).catch(function(){});
+  };
+  if(immediate) run(); else _syncTimer=setTimeout(run,1500);
+}
+window._authOnPersist=function(){
+  if(!authToken()) return;
+  var snap=JSON.stringify({recent:state.recent,favorites:state.favorites,progress:state.progress});
+  if(snap!==_lastSyncSnapshot) syncToAccount(false);
+};
+function clearAuth(){
+  try{ localStorage.removeItem("wuxian-token"); localStorage.removeItem("wuxian-email"); localStorage.removeItem("wuxian-username"); }catch(e){}
+  refreshMyShelf();
+}
+function pullAccountData(){
+  if(!authToken()) return Promise.resolve();
+  return fetch(API_BASE+"/api/data",{headers:{"Authorization":"Bearer "+authToken()}})
+    .then(function(r){ if(r.status===401){ clearAuth(); return null; } return r.json(); })
+    .then(function(res){
+      if(!res || !res.data) return;
+      if(res.user){ try{
+        if(res.user.email) localStorage.setItem("wuxian-email",res.user.email);
+        if(res.user.username) localStorage.setItem("wuxian-username",res.user.username);
+      }catch(e){} }
+      applyMergedData(mergeAccountData(res.data, state));
+      if(state.bookId==null && document.getElementById("my-shelf")){ refreshMyShelf(); syncFavButtons(); }
+      syncToAccount(true);
+    }).catch(function(){});
+}
+function closeAuthModal(){ var m=document.getElementById("auth-mask"); if(m) m.remove(); }
+/* 弹窗三态：password 密码登录（默认）/ register 注册 / code 验证码登录；setpw 已登录设新密码 */
+function openAuthModal(mode){
+  mode = mode || "password";
+  closeAuthModal();
+  var mask=document.createElement("div");
+  mask.className="auth-mask"; mask.id="auth-mask";
+  document.body.appendChild(mask);
+  mask.addEventListener("click",function(e){ if(e.target===mask) closeAuthModal(); });
+
+  var timer=null;
+  function api(path, body, withToken){
+    var headers={"Content-Type":"application/json"};
+    if(withToken) headers["Authorization"]="Bearer "+authToken();
+    return fetch(API_BASE+path,{method:"POST",headers:headers,body:JSON.stringify(body||{})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,status:r.status,d:d}; }); });
+  }
+  function finishLogin(d){
+    try{
+      localStorage.setItem("wuxian-token",d.token);
+      if(d.user&&d.user.email) localStorage.setItem("wuxian-email",d.user.email);
+      if(d.user&&d.user.username) localStorage.setItem("wuxian-username",d.user.username);
+    }catch(e){}
+    applyMergedData(mergeAccountData(d.data, state));
+    closeAuthModal(); refreshMyShelf(); syncFavButtons(); syncToAccount(true);
+  }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function validUsername(v){ return /^[一-鿿A-Za-z0-9_]{3,20}$/.test(v); }
+
+  function render(){
+    if(timer){ clearInterval(timer); timer=null; }
+    var title = mode==="register" ? "注册无限书库"
+      : mode==="code" ? "验证码登录"
+      : mode==="setpw" ? "设置新密码" : "登录无限书库";
+    var sub = mode==="register" ? "邮箱验证码验证后设置用户名和密码，之后可用用户名或邮箱+密码登录。"
+      : mode==="code" ? "邮箱验证码登录（备用）。忘记密码时用它登录，再点「设置密码」重置。"
+      : mode==="setpw" ? "设置后可用用户名或邮箱+新密码登录，其他设备的登录会被注销。"
+      : "用用户名或邮箱+密码登录，之后打开自动登录。最近看过、收藏和阅读进度都会存入账号。";
+    var html='<div class="auth-card" role="dialog" aria-label="'+title+'">'
+      +'<h3>'+title+'</h3><p class="auth-sub">'+sub+'</p>';
+    if(mode!=="setpw"){
+      html+='<div class="auth-tabs">'
+        +'<button class="auth-tab'+(mode==="password"?" on":"")+'" data-mode="password" type="button">密码登录</button>'
+        +'<button class="auth-tab'+(mode==="register"?" on":"")+'" data-mode="register" type="button">注册</button>'
+        +'<button class="auth-tab'+(mode==="code"?" on":"")+'" data-mode="code" type="button">验证码登录</button>'
+        +'</div>';
+    }
+    if(mode==="password"){
+      html+='<label for="auth-account">用户名或邮箱</label>'
+        +'<input id="auth-account" type="text" autocomplete="username" placeholder="用户名或 you@example.com">'
+        +'<label for="auth-password">密码</label>'
+        +'<input id="auth-password" type="password" autocomplete="current-password" placeholder="密码">';
+    }else if(mode==="setpw"){
+      html+='<label for="auth-password">新密码（至少 8 位）</label>'
+        +'<input id="auth-password" type="password" autocomplete="new-password" placeholder="至少 8 位">';
+    }else{
+      html+='<label for="auth-email">邮箱</label><div class="auth-row">'
+        +'<input id="auth-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">'
+        +'<button class="auth-send" id="auth-send" type="button">获取验证码</button></div>'
+        +'<label for="auth-code">验证码</label>'
+        +'<input id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 位数字">';
+      if(mode==="register"){
+        html+='<label for="auth-username">用户名（3-20 位中文/字母/数字/下划线）</label>'
+          +'<input id="auth-username" type="text" autocomplete="username" maxlength="20" placeholder="给自己起个名字">'
+          +'<label for="auth-password">密码（至少 8 位）</label>'
+          +'<input id="auth-password" type="password" autocomplete="new-password" placeholder="至少 8 位">';
+      }
+    }
+    html+='<p class="auth-msg" id="auth-msg"></p>'
+      +'<button class="auth-login" id="auth-submit" type="button">'
+      +(mode==="register"?"注册并登录":mode==="setpw"?"保存新密码":"登录")+'</button>';
+    if(mode==="password"){
+      html+='<button class="auth-link" data-mode="code" type="button">忘记密码？用邮箱验证码登录</button>';
+    }
+    html+='<button class="auth-close" id="auth-close" type="button">取消</button></div>';
+    mask.innerHTML=html;
+
+    var msgEl=document.getElementById("auth-msg"),
+        submitBtn=document.getElementById("auth-submit");
+    function showMsg(t,isErr){ msgEl.textContent=t||""; msgEl.className="auth-msg"+(isErr?" err":""); }
+    function val(id){ var el=document.getElementById(id); return el?el.value.trim():""; }
+    Array.prototype.forEach.call(mask.querySelectorAll("[data-mode]"),function(b){
+      b.addEventListener("click",function(){ mode=b.getAttribute("data-mode"); render(); });
+    });
+    document.getElementById("auth-close").addEventListener("click",closeAuthModal);
+
+    var sendBtn=document.getElementById("auth-send");
+    if(sendBtn) sendBtn.addEventListener("click",function(){
+      var email=val("auth-email").toLowerCase();
+      if(!validEmail(email)){ showMsg("邮箱格式不正确",true); return; }
+      sendBtn.disabled=true; showMsg("正在发送…");
+      api("/api/send-code",{email:email}).then(function(x){
+        if(!x.ok) throw new Error((x.d&&x.d.message)||"发送失败，请稍后再试");
+        showMsg("验证码已发送到邮箱，5 分钟内有效。");
+        var left=60; sendBtn.textContent=left+" 秒后重发";
+        timer=setInterval(function(){ left--;
+          if(left<=0){ clearInterval(timer); timer=null; sendBtn.disabled=false; sendBtn.textContent="获取验证码"; }
+          else sendBtn.textContent=left+" 秒后重发"; },1000);
+        var c=document.getElementById("auth-code"); if(c) c.focus();
+      }).catch(function(e){ sendBtn.disabled=false; showMsg(e.message||"发送失败，请检查网络",true); });
+    });
+
+    submitBtn.addEventListener("click",function(){
+      var body, path, busy="正在登录…";
+      if(mode==="password"){
+        var account=val("auth-account"), pw=document.getElementById("auth-password").value;
+        if(!account){ showMsg("请输入用户名或邮箱",true); return; }
+        if(!pw){ showMsg("请输入密码",true); return; }
+        path="/api/login-password"; body={account:account,password:pw};
+      }else if(mode==="setpw"){
+        var npw=document.getElementById("auth-password").value;
+        if(npw.length<8){ showMsg("密码至少 8 位",true); return; }
+        path="/api/set-password"; body={password:npw}; busy="正在保存…";
+      }else{
+        var email=val("auth-email").toLowerCase(), code=val("auth-code");
+        if(!validEmail(email)){ showMsg("邮箱格式不正确",true); return; }
+        if(!/^\d{6}$/.test(code)){ showMsg("验证码应为 6 位数字",true); return; }
+        if(mode==="register"){
+          var username=val("auth-username"),
+              rpw=document.getElementById("auth-password").value;
+          if(!validUsername(username)){ showMsg("用户名应为 3-20 位中文、字母、数字或下划线",true); return; }
+          if(rpw.length<8){ showMsg("密码至少 8 位",true); return; }
+          path="/api/register"; body={email:email,code:code,username:username,password:rpw};
+          busy="正在注册…";
+        }else{
+          path="/api/login"; body={email:email,code:code};
+        }
+      }
+      submitBtn.disabled=true; showMsg(busy);
+      api(path,body,mode==="setpw").then(function(x){
+        if(!x.ok) throw new Error((x.d&&x.d.message)||"操作失败，请稍后再试");
+        if(mode==="setpw"){ showMsg("密码已设置，下次用新密码登录。"); submitBtn.disabled=false; return; }
+        finishLogin(x.d);
+      }).catch(function(e){
+        submitBtn.disabled=false;
+        showMsg(e.message||"操作失败，请检查网络",true);
+      });
+    });
+
+    var first=mask.querySelector("input"); if(first) first.focus();
+  }
+  render();
+}
+function logoutAccount(){
+  var t=authToken();
+  clearAuth();
+  if(t) fetch(API_BASE+"/api/logout",{method:"POST",headers:{"Authorization":"Bearer "+t}}).catch(function(){});
+}
+
 (function init(){
   showLoading("正在上架今天的书…");
   loadIndex().then(function(){
     renderShelf();
+    pullAccountData();
     var id = null;
     try{ id = new URLSearchParams(window.location.search).get("book"); }catch(e){}
     if(id && byId(id)) openBook(id,false);
