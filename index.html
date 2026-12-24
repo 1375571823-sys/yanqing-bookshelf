@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="无限书库：言情、玄幻、悬疑、恐怖、惊悚、搞笑等全类型短篇，每天二十篇，在线阅读。" />
 <link rel="icon" href="data:," />
+<link rel="preload" href="data/index.json" as="fetch" crossorigin />
 <title>无限书库 · 每天二十篇</title>
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
@@ -553,9 +554,19 @@
 var STORIES = [];
 var _bookCache = {};
 function loadIndex(){
-  return fetch("data/index.json").then(function(r){
+  var cached=null;
+  try{ cached=JSON.parse(localStorage.getItem("wuxian-index-v1")||"null"); }catch(e){}
+  var fresh=fetch("data/index.json").then(function(r){
     if(!r.ok) throw new Error("index "+r.status); return r.json();
-  }).then(function(list){ STORIES = list; });
+  }).then(function(list){
+    try{ localStorage.setItem("wuxian-index-v1", JSON.stringify(list)); }catch(e){}
+    var changed = !cached || cached.length!==list.length || (list.length && cached[cached.length-1].id!==list[list.length-1].id);
+    STORIES=list;
+    if(changed && cached && state.bookId==null && document.getElementById("grid")) renderShelf();
+    return list;
+  });
+  if(cached && cached.length){ STORIES=cached; fresh.catch(function(){}); return Promise.resolve(cached); }
+  return fresh;
 }
 var _chunkCache = {};
 function loadBook(id){
@@ -1186,7 +1197,7 @@ function renderShelf(){
   renderGrid();
 
   var q = document.getElementById("q");
-  if(q) q.addEventListener("input", function(){ state.query = q.value.trim(); renderGrid(); });
+  if(q) q.addEventListener("input", function(){ state.query = q.value.trim(); state.gridLimit=48; renderGrid(); });
   setupCarousel();
 }
 
@@ -1295,7 +1306,8 @@ function renderGrid(){
     grid.innerHTML = '<div class="empty"><div class="e-title">'+msg[0]+'</div><p>'+msg[1]+'</p></div>';
     return;
   }
-  grid.innerHTML = books.map(function(b){
+  var limit = state.gridLimit || 48;
+  grid.innerHTML = books.slice(0,limit).map(function(b){
     return '<article class="book">'
       + favBtnHTML(b,true)
       + '<button class="book-main" data-open="'+b.id+'" aria-label="阅读《'+esc(b.title)+'》">'
@@ -1307,7 +1319,11 @@ function renderGrid(){
       +   '<span class="book-meta" style="display:flex">'+metaHTML(b,false)+'</span>'
       +   tagsHTML(b)
       + '</span></button></article>';
-  }).join("");
+  }).join("") + (books.length>limit
+    ? '<div style="grid-column:1/-1;text-align:center;padding:24px 0"><button id="grid-more" style="padding:12px 36px;border-radius:999px;background:var(--pill-on);color:var(--pill-on-ink);font-weight:600">加载更多（还剩 '+(books.length-limit)+' 本）</button></div>'
+    : "");
+  var more=document.getElementById("grid-more");
+  if(more) more.addEventListener("click",function(){ state.gridLimit=limit+48; renderGrid(); });
 }
 
 /* ---------------- reader ---------------- */
@@ -1543,5 +1559,6 @@ window.addEventListener("popstate", function(){
   }).catch(function(){ showLoadError(init); });
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
